@@ -132,7 +132,12 @@
                 <p class="learning-eyebrow">Din tur att prata</p>
                 <h2 class="h4" id="session-speaking-title" tabindex="-1">Använd det du har lärt dig</h2>
                 <p>@practice.Challenge</p>
-                <p class="small text-muted">Prova högt för dig själv. Den här övningen bedömer inte ditt tal.</p>
+                <p>Spela in ditt svar och lyssna på det själv. Inspelningen stannar här tills du lämnar sidan. Uttalet bedöms inte.</p>
+                <div class="mb-3">
+                    <button type="button" class="btn btn-outline-primary" data-record-practice hidden>Spela in mitt svar</button>
+                    <p class="small mt-2" role="status" data-record-status></p>
+                    <audio controls hidden data-record-playback aria-label="Lyssna på din inspelning"></audio>
+                </div>
                 <button type="button" class="quiz-continue" data-finish-lesson>Visa mitt resultat</button>
             </section>
         }

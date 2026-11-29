@@ -90,15 +90,17 @@ var emptyLessonId = 0;
 var audioFixturePaths = new List<string>();
 try
 {
-    async Task<bool> CanEditContent(bool development, string? remoteIp, bool signedIn)
+    async Task<bool> CanEditContent(bool development, string? remoteIp, bool signedIn, bool ownerInstallation = true, string host = "localhost", bool forwarded = false)
     {
         var policyServices = new ServiceCollection();
         policyServices.AddLogging();
-        policyServices.AddAuthorization(settings => TigrinyaLingo.Authorization.LocalContentEditing.Configure(settings, development));
+        policyServices.AddAuthorization(settings => TigrinyaLingo.Authorization.LocalContentEditing.Configure(settings, development, ownerInstallation));
         using var policyProvider = policyServices.BuildServiceProvider();
         var authorization = policyProvider.GetRequiredService<Microsoft.AspNetCore.Authorization.IAuthorizationService>();
         var identity = new System.Security.Claims.ClaimsIdentity(signedIn ? "test" : null);
         var http = new Microsoft.AspNetCore.Http.DefaultHttpContext();
+        http.Request.Host = new Microsoft.AspNetCore.Http.HostString(host);
+        if (forwarded) http.Request.Headers["Forwarded"] = "for=192.0.2.1";
         http.Connection.RemoteIpAddress = remoteIp is null ? null : System.Net.IPAddress.Parse(remoteIp);
         return (await authorization.AuthorizeAsync(
             new System.Security.Claims.ClaimsPrincipal(identity), http, TigrinyaLingo.Authorization.LocalContentEditing.Policy)).Succeeded;
@@ -107,8 +109,21 @@ try
         && !await CanEditContent(true, "192.0.2.1", true)
         && !await CanEditContent(true, null, true)
         && !await CanEditContent(false, "127.0.0.1", true)
-        && !await CanEditContent(true, "127.0.0.1", false),
-        "Innehållsredigering kräver inloggning, utvecklingsläge och verklig loopback-adress");
+        && !await CanEditContent(true, "127.0.0.1", false)
+        && !await CanEditContent(true, "127.0.0.1", true, ownerInstallation: false)
+        && !await CanEditContent(true, "127.0.0.1", true, host: "example.invalid")
+        && !await CanEditContent(true, "127.0.0.1", true, forwarded: true),
+        "Innehållsredigering kräver inloggning, ägarinstallation, utvecklingsläge och direkt lokal anslutning");
+    Assert(!TigrinyaLingo.Authorization.LocalContentEditing.IsOwnerInstallation(null)
+        && !TigrinyaLingo.Authorization.LocalContentEditing.IsOwnerInstallation("wrong-windows-user"),
+        "Ingen ägaråtkomst utan matchande lokal Windows-identitet");
+    if (OperatingSystem.IsWindows())
+    {
+        using var identity = System.Security.Principal.WindowsIdentity.GetCurrent();
+        Assert(TigrinyaLingo.Authorization.LocalContentEditing.IsOwnerInstallation(identity.User!.Value),
+            "Rätt Windows-identitet kan aktivera den lokala ägarinstallationen");
+    }
+    if (args.Contains("--check-content-access")) return;
     // Kontrollera servern först. En trasig anslutning betyder inte att databasen är ny.
     var masterSql = new SqlConnectionStringBuilder(sql.ConnectionString) { InitialCatalog = "master" };
     using (var availability = new SqlConnection(masterSql.ConnectionString))
@@ -218,6 +233,11 @@ try
     start.ArgumentList.Add("http://127.0.0.1:" + port);
     start.Environment["ASPNETCORE_ENVIRONMENT"] = "Development";
     start.Environment["ConnectionStrings__DefaultConnection"] = sql.ConnectionString;
+    if (OperatingSystem.IsWindows())
+    {
+        using var testIdentity = System.Security.Principal.WindowsIdentity.GetCurrent();
+        start.Environment["ContentEditing__OwnerWindowsSid"] = testIdentity.User!.Value;
+    }
     app = Process.Start(start)!;
     app.OutputDataReceived += (_, _) => { };
     app.ErrorDataReceived += (_, _) => { };

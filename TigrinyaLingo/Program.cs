@@ -21,7 +21,8 @@ namespace TigrinyaLingo
 
             builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
                 .AddEntityFrameworkStores<ApplicationDbContext>();
-            builder.Services.AddAuthorization(options => TigrinyaLingo.Authorization.LocalContentEditing.Configure(options, builder.Environment.IsDevelopment()));
+            var ownerInstallation = TigrinyaLingo.Authorization.LocalContentEditing.IsOwnerInstallation(builder.Configuration["ContentEditing:OwnerWindowsSid"]);
+            builder.Services.AddAuthorization(options => TigrinyaLingo.Authorization.LocalContentEditing.Configure(options, builder.Environment.IsDevelopment(), ownerInstallation));
             builder.Services.AddMemoryCache();
             builder.Services.AddControllersWithViews();
             builder.Services.AddScoped<QuizProgressStore>();

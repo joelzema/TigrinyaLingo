@@ -103,6 +103,92 @@
         if (finishButton) { finishButton.disabled = true; finishButton.textContent = 'Sparar…'; }
         form.requestSubmit(submit);
     }
+    if (finish) {
+        const record = finish.querySelector('[data-record-practice]');
+        const status = finish.querySelector('[data-record-status]');
+        const player = finish.querySelector('[data-record-playback]');
+        let recorder;
+        let stream;
+        let recordingUrl;
+        let active = true;
+
+        function releaseMicrophone() {
+            stream?.getTracks().forEach(track => track.stop());
+            stream = null;
+        }
+        function clearPlayback() {
+            player.pause();
+            player.removeAttribute('src');
+            player.load();
+            player.hidden = true;
+            if (recordingUrl) URL.revokeObjectURL(recordingUrl);
+            recordingUrl = null;
+        }
+        function leavePractice() {
+            active = false;
+            if (recorder?.state === 'recording') recorder.stop();
+            releaseMicrophone();
+            clearPlayback();
+        }
+
+        if (navigator.mediaDevices?.getUserMedia && window.MediaRecorder) {
+            record.hidden = false;
+            record.addEventListener('click', async () => {
+                if (recorder?.state === 'recording') {
+                    record.disabled = true;
+                    recorder.stop();
+                    return;
+                }
+                record.disabled = true;
+                player.pause();
+                status.textContent = 'Väntar på tillåtelse att använda mikrofonen…';
+                try {
+                    stream = await navigator.mediaDevices.getUserMedia({audio: true});
+                    if (!active) { releaseMicrophone(); return; }
+                    recorder = new MediaRecorder(stream);
+                    const chunks = [];
+                    recorder.ondataavailable = event => {
+                        if (event.data.size) chunks.push(event.data);
+                    };
+                    recorder.onerror = () => {
+                        chunks.length = 0;
+                        recorder.ondataavailable = null;
+                        releaseMicrophone();
+                    };
+                    recorder.onstop = () => {
+                        releaseMicrophone();
+                        if (!active) return;
+                        if (chunks.length) {
+                            clearPlayback();
+                            recordingUrl = URL.createObjectURL(new Blob(chunks, {type: recorder.mimeType}));
+                            player.src = recordingUrl;
+                            player.hidden = false;
+                            status.textContent = 'Lyssna på din inspelning eller prova igen.';
+                        } else {
+                            status.textContent = 'Inget ljud kunde sparas. Prova igen.';
+                        }
+                        record.textContent = 'Spela in igen';
+                        record.disabled = false;
+                    };
+                    recorder.start();
+                    clearPlayback();
+                    record.textContent = 'Stoppa inspelningen';
+                    status.textContent = 'Mikrofonen är på. Säg ditt svar högt.';
+                } catch (error) {
+                    releaseMicrophone();
+                    status.textContent = error.name === 'NotAllowedError'
+                        ? 'För att spela in behöver du tillåta mikrofonen i webbläsaren. Du kan också öva högt för dig själv.'
+                        : 'Mikrofonen gick inte att starta. Kontrollera att den är ansluten och prova igen.';
+                } finally {
+                    if (active) record.disabled = false;
+                }
+            });
+            finish.querySelector('[data-finish-lesson]').addEventListener('click', leavePractice);
+            window.addEventListener('pagehide', leavePractice);
+        } else {
+            status.textContent = 'Inspelning kräver en webbläsare med mikrofonstöd och HTTPS eller localhost. Du kan också öva högt för dig själv.';
+        }
+    }
     finish?.querySelector('[data-finish-lesson]')?.addEventListener('click', saveLesson);
     showStage();
     form.addEventListener('change', () => {
