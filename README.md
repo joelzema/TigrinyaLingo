@@ -1,5 +1,18 @@
 # TigrinyaLingo
 
+Jag började bygga TigrinyaLingo för att jag själv vill bli bättre på tigrinja. Det jag vill kunna göra är att prata med människor i vardagen, från att hälsa på någon till att berätta vad jag gjorde i går. Med appen vill jag göra det lättare för fler att återknyta till sitt modersmål och ge nyfikna nybörjare en väg in i språket.
+
+![32 sekunders demo av kursval, ett quiz med återkoppling och elevens sparade resultat](docs/tigrinyalingo-demo.gif)
+
+## Från ett klick till ett sparat resultat
+
+Eleven läser en fras, svarar på en fråga och får direkt återkoppling. När lektionen avslutas rättar servern hela omgången och sparar elevens framsteg. Tidsformsövningarna använder vardagssituationer för att träna skillnaden mellan vad som hände, vad som pågår och vad som ska hända.
+
+Appen är byggd i C# med ASP.NET Core MVC, Entity Framework Core, SQL Server och ASP.NET Core Identity. Ett problem jag stötte på var att en enda lektionsstart hämtade hela kursens frågor och svarsalternativ. När jag begränsade hämtningen till den valda lektionen sjönk medianen från 51 till 9 millisekunder i ett lokalt test med 15 inloggade anrop per mätning.
+
+På sikt vill jag använda erfarenheterna från tigrinja för att bygga kurser i fler språk som är svåra att hitta digitalt läromaterial för.
+
+
 > Aktuellt 16 november 2026: ljudarbetet är pausat. Alla 32 Omniglot-inspelningar har tagits bort ur appen. Lektioner, quiz, repetition och spel fungerar med läsning och översättning. Lärarens egna inspelningar kan läggas till senare. Äldre avsnitt nedan beskriver delvis utvecklingshistoriken.
 
 ## Projekt
