@@ -274,7 +274,7 @@ namespace TigrinyaLingo.Controllers
             {
                 IsReview = isReview, CourseId = lesson.CourseId, LessonId = lesson.Id, LessonTitle = lesson.Title, IsAvailable = IsReady(lesson)
             };
-            var ordered = lesson.Questions.OrderBy(question => question.Id).ToList();
+            var ordered = TenseGuide.InStudyOrder(lesson.Questions).ToList();
             for (var index = 0; index < ordered.Count; index++)
             {
                 var question = ordered[index];
@@ -323,7 +323,7 @@ namespace TigrinyaLingo.Controllers
         }
 
         private static List<QuizQuestionResultViewModel> Grade(Lesson lesson, List<QuizAnswerInput> answers) =>
-            lesson.Questions.Where(TenseGuide.IsPublished).OrderBy(question => question.Id).Select(question =>
+            TenseGuide.InStudyOrder(lesson.Questions.Where(TenseGuide.IsPublished)).Select(question =>
             {
                 var answer = answers.Single(answer => answer.QuestionId == question.Id);
                 var selected = question.Choices.Single(choice => choice.Id == answer.ChoiceId);

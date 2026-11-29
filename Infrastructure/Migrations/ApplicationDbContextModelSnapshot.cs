@@ -1869,6 +1869,1294 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
+                            Id = 16001,
+                            IsCorrect = true,
+                            QuestionId = 4001,
+                            Text = "Jag dricker vatten just nu"
+                        },
+                        new
+                        {
+                            Id = 16002,
+                            IsCorrect = false,
+                            QuestionId = 4001,
+                            Text = "Jag drack vatten"
+                        },
+                        new
+                        {
+                            Id = 16003,
+                            IsCorrect = false,
+                            QuestionId = 4001,
+                            Text = "Jag ska dricka vatten"
+                        },
+                        new
+                        {
+                            Id = 16004,
+                            IsCorrect = false,
+                            QuestionId = 4001,
+                            Text = "Jag arbetar just nu"
+                        },
+                        new
+                        {
+                            Id = 16005,
+                            IsCorrect = false,
+                            QuestionId = 4002,
+                            Text = "Jag dricker vatten just nu"
+                        },
+                        new
+                        {
+                            Id = 16006,
+                            IsCorrect = true,
+                            QuestionId = 4002,
+                            Text = "Jag drack vatten"
+                        },
+                        new
+                        {
+                            Id = 16007,
+                            IsCorrect = false,
+                            QuestionId = 4002,
+                            Text = "Jag ska dricka vatten"
+                        },
+                        new
+                        {
+                            Id = 16008,
+                            IsCorrect = false,
+                            QuestionId = 4002,
+                            Text = "Jag arbetade"
+                        },
+                        new
+                        {
+                            Id = 16009,
+                            IsCorrect = false,
+                            QuestionId = 4003,
+                            Text = "Jag dricker vatten just nu"
+                        },
+                        new
+                        {
+                            Id = 16010,
+                            IsCorrect = false,
+                            QuestionId = 4003,
+                            Text = "Jag drack vatten"
+                        },
+                        new
+                        {
+                            Id = 16011,
+                            IsCorrect = true,
+                            QuestionId = 4003,
+                            Text = "Jag ska dricka vatten"
+                        },
+                        new
+                        {
+                            Id = 16012,
+                            IsCorrect = false,
+                            QuestionId = 4003,
+                            Text = "Jag ska arbeta"
+                        },
+                        new
+                        {
+                            Id = 16013,
+                            IsCorrect = true,
+                            QuestionId = 4004,
+                            Text = "Jag arbetar just nu"
+                        },
+                        new
+                        {
+                            Id = 16014,
+                            IsCorrect = false,
+                            QuestionId = 4004,
+                            Text = "Jag arbetade"
+                        },
+                        new
+                        {
+                            Id = 16015,
+                            IsCorrect = false,
+                            QuestionId = 4004,
+                            Text = "Jag ska arbeta"
+                        },
+                        new
+                        {
+                            Id = 16016,
+                            IsCorrect = false,
+                            QuestionId = 4004,
+                            Text = "Jag lagar mat just nu"
+                        },
+                        new
+                        {
+                            Id = 16017,
+                            IsCorrect = false,
+                            QuestionId = 4005,
+                            Text = "Jag arbetar just nu"
+                        },
+                        new
+                        {
+                            Id = 16018,
+                            IsCorrect = true,
+                            QuestionId = 4005,
+                            Text = "Jag arbetade"
+                        },
+                        new
+                        {
+                            Id = 16019,
+                            IsCorrect = false,
+                            QuestionId = 4005,
+                            Text = "Jag ska arbeta"
+                        },
+                        new
+                        {
+                            Id = 16020,
+                            IsCorrect = false,
+                            QuestionId = 4005,
+                            Text = "Jag lagade mat"
+                        },
+                        new
+                        {
+                            Id = 16021,
+                            IsCorrect = false,
+                            QuestionId = 4006,
+                            Text = "Jag arbetar just nu"
+                        },
+                        new
+                        {
+                            Id = 16022,
+                            IsCorrect = false,
+                            QuestionId = 4006,
+                            Text = "Jag arbetade"
+                        },
+                        new
+                        {
+                            Id = 16023,
+                            IsCorrect = true,
+                            QuestionId = 4006,
+                            Text = "Jag ska arbeta"
+                        },
+                        new
+                        {
+                            Id = 16024,
+                            IsCorrect = false,
+                            QuestionId = 4006,
+                            Text = "Jag ska laga mat"
+                        },
+                        new
+                        {
+                            Id = 16025,
+                            IsCorrect = true,
+                            QuestionId = 4007,
+                            Text = "Jag lagar mat just nu"
+                        },
+                        new
+                        {
+                            Id = 16026,
+                            IsCorrect = false,
+                            QuestionId = 4007,
+                            Text = "Jag lagade mat"
+                        },
+                        new
+                        {
+                            Id = 16027,
+                            IsCorrect = false,
+                            QuestionId = 4007,
+                            Text = "Jag ska laga mat"
+                        },
+                        new
+                        {
+                            Id = 16028,
+                            IsCorrect = false,
+                            QuestionId = 4007,
+                            Text = "Jag läser en bok just nu"
+                        },
+                        new
+                        {
+                            Id = 16029,
+                            IsCorrect = false,
+                            QuestionId = 4008,
+                            Text = "Jag lagar mat just nu"
+                        },
+                        new
+                        {
+                            Id = 16030,
+                            IsCorrect = true,
+                            QuestionId = 4008,
+                            Text = "Jag lagade mat"
+                        },
+                        new
+                        {
+                            Id = 16031,
+                            IsCorrect = false,
+                            QuestionId = 4008,
+                            Text = "Jag ska laga mat"
+                        },
+                        new
+                        {
+                            Id = 16032,
+                            IsCorrect = false,
+                            QuestionId = 4008,
+                            Text = "Jag läste en bok"
+                        },
+                        new
+                        {
+                            Id = 16033,
+                            IsCorrect = false,
+                            QuestionId = 4009,
+                            Text = "Jag lagar mat just nu"
+                        },
+                        new
+                        {
+                            Id = 16034,
+                            IsCorrect = false,
+                            QuestionId = 4009,
+                            Text = "Jag lagade mat"
+                        },
+                        new
+                        {
+                            Id = 16035,
+                            IsCorrect = true,
+                            QuestionId = 4009,
+                            Text = "Jag ska laga mat"
+                        },
+                        new
+                        {
+                            Id = 16036,
+                            IsCorrect = false,
+                            QuestionId = 4009,
+                            Text = "Jag ska läsa en bok"
+                        },
+                        new
+                        {
+                            Id = 16037,
+                            IsCorrect = true,
+                            QuestionId = 4010,
+                            Text = "Jag läser en bok just nu"
+                        },
+                        new
+                        {
+                            Id = 16038,
+                            IsCorrect = false,
+                            QuestionId = 4010,
+                            Text = "Jag läste en bok"
+                        },
+                        new
+                        {
+                            Id = 16039,
+                            IsCorrect = false,
+                            QuestionId = 4010,
+                            Text = "Jag ska läsa en bok"
+                        },
+                        new
+                        {
+                            Id = 16040,
+                            IsCorrect = false,
+                            QuestionId = 4010,
+                            Text = "Jag köper bröd just nu"
+                        },
+                        new
+                        {
+                            Id = 16041,
+                            IsCorrect = false,
+                            QuestionId = 4011,
+                            Text = "Jag läser en bok just nu"
+                        },
+                        new
+                        {
+                            Id = 16042,
+                            IsCorrect = true,
+                            QuestionId = 4011,
+                            Text = "Jag läste en bok"
+                        },
+                        new
+                        {
+                            Id = 16043,
+                            IsCorrect = false,
+                            QuestionId = 4011,
+                            Text = "Jag ska läsa en bok"
+                        },
+                        new
+                        {
+                            Id = 16044,
+                            IsCorrect = false,
+                            QuestionId = 4011,
+                            Text = "Jag köpte bröd"
+                        },
+                        new
+                        {
+                            Id = 16045,
+                            IsCorrect = false,
+                            QuestionId = 4012,
+                            Text = "Jag läser en bok just nu"
+                        },
+                        new
+                        {
+                            Id = 16046,
+                            IsCorrect = false,
+                            QuestionId = 4012,
+                            Text = "Jag läste en bok"
+                        },
+                        new
+                        {
+                            Id = 16047,
+                            IsCorrect = true,
+                            QuestionId = 4012,
+                            Text = "Jag ska läsa en bok"
+                        },
+                        new
+                        {
+                            Id = 16048,
+                            IsCorrect = false,
+                            QuestionId = 4012,
+                            Text = "Jag ska köpa bröd"
+                        },
+                        new
+                        {
+                            Id = 16049,
+                            IsCorrect = true,
+                            QuestionId = 4013,
+                            Text = "Jag köper bröd just nu"
+                        },
+                        new
+                        {
+                            Id = 16050,
+                            IsCorrect = false,
+                            QuestionId = 4013,
+                            Text = "Jag köpte bröd"
+                        },
+                        new
+                        {
+                            Id = 16051,
+                            IsCorrect = false,
+                            QuestionId = 4013,
+                            Text = "Jag ska köpa bröd"
+                        },
+                        new
+                        {
+                            Id = 16052,
+                            IsCorrect = false,
+                            QuestionId = 4013,
+                            Text = "Jag talar tigrinja just nu"
+                        },
+                        new
+                        {
+                            Id = 16053,
+                            IsCorrect = false,
+                            QuestionId = 4014,
+                            Text = "Jag köper bröd just nu"
+                        },
+                        new
+                        {
+                            Id = 16054,
+                            IsCorrect = true,
+                            QuestionId = 4014,
+                            Text = "Jag köpte bröd"
+                        },
+                        new
+                        {
+                            Id = 16055,
+                            IsCorrect = false,
+                            QuestionId = 4014,
+                            Text = "Jag ska köpa bröd"
+                        },
+                        new
+                        {
+                            Id = 16056,
+                            IsCorrect = false,
+                            QuestionId = 4014,
+                            Text = "Jag talade tigrinja"
+                        },
+                        new
+                        {
+                            Id = 16057,
+                            IsCorrect = false,
+                            QuestionId = 4015,
+                            Text = "Jag köper bröd just nu"
+                        },
+                        new
+                        {
+                            Id = 16058,
+                            IsCorrect = false,
+                            QuestionId = 4015,
+                            Text = "Jag köpte bröd"
+                        },
+                        new
+                        {
+                            Id = 16059,
+                            IsCorrect = true,
+                            QuestionId = 4015,
+                            Text = "Jag ska köpa bröd"
+                        },
+                        new
+                        {
+                            Id = 16060,
+                            IsCorrect = false,
+                            QuestionId = 4015,
+                            Text = "Jag ska tala tigrinja"
+                        },
+                        new
+                        {
+                            Id = 16061,
+                            IsCorrect = true,
+                            QuestionId = 4016,
+                            Text = "Jag talar tigrinja just nu"
+                        },
+                        new
+                        {
+                            Id = 16062,
+                            IsCorrect = false,
+                            QuestionId = 4016,
+                            Text = "Jag talade tigrinja"
+                        },
+                        new
+                        {
+                            Id = 16063,
+                            IsCorrect = false,
+                            QuestionId = 4016,
+                            Text = "Jag ska tala tigrinja"
+                        },
+                        new
+                        {
+                            Id = 16064,
+                            IsCorrect = false,
+                            QuestionId = 4016,
+                            Text = "Jag dricker vatten just nu"
+                        },
+                        new
+                        {
+                            Id = 16065,
+                            IsCorrect = false,
+                            QuestionId = 4017,
+                            Text = "Jag talar tigrinja just nu"
+                        },
+                        new
+                        {
+                            Id = 16066,
+                            IsCorrect = true,
+                            QuestionId = 4017,
+                            Text = "Jag talade tigrinja"
+                        },
+                        new
+                        {
+                            Id = 16067,
+                            IsCorrect = false,
+                            QuestionId = 4017,
+                            Text = "Jag ska tala tigrinja"
+                        },
+                        new
+                        {
+                            Id = 16068,
+                            IsCorrect = false,
+                            QuestionId = 4017,
+                            Text = "Jag drack vatten"
+                        },
+                        new
+                        {
+                            Id = 16069,
+                            IsCorrect = false,
+                            QuestionId = 4018,
+                            Text = "Jag talar tigrinja just nu"
+                        },
+                        new
+                        {
+                            Id = 16070,
+                            IsCorrect = false,
+                            QuestionId = 4018,
+                            Text = "Jag talade tigrinja"
+                        },
+                        new
+                        {
+                            Id = 16071,
+                            IsCorrect = true,
+                            QuestionId = 4018,
+                            Text = "Jag ska tala tigrinja"
+                        },
+                        new
+                        {
+                            Id = 16072,
+                            IsCorrect = false,
+                            QuestionId = 4018,
+                            Text = "Jag ska dricka vatten"
+                        },
+                        new
+                        {
+                            Id = 20001,
+                            IsCorrect = true,
+                            QuestionId = 5001,
+                            Text = "Jag tvättar kläder just nu"
+                        },
+                        new
+                        {
+                            Id = 20002,
+                            IsCorrect = false,
+                            QuestionId = 5001,
+                            Text = "Jag tvättade kläder"
+                        },
+                        new
+                        {
+                            Id = 20003,
+                            IsCorrect = false,
+                            QuestionId = 5001,
+                            Text = "Jag ska tvätta kläder"
+                        },
+                        new
+                        {
+                            Id = 20004,
+                            IsCorrect = false,
+                            QuestionId = 5001,
+                            Text = "Jag öppnar en dörr just nu"
+                        },
+                        new
+                        {
+                            Id = 20005,
+                            IsCorrect = false,
+                            QuestionId = 5002,
+                            Text = "Jag tvättar kläder just nu"
+                        },
+                        new
+                        {
+                            Id = 20006,
+                            IsCorrect = true,
+                            QuestionId = 5002,
+                            Text = "Jag tvättade kläder"
+                        },
+                        new
+                        {
+                            Id = 20007,
+                            IsCorrect = false,
+                            QuestionId = 5002,
+                            Text = "Jag ska tvätta kläder"
+                        },
+                        new
+                        {
+                            Id = 20008,
+                            IsCorrect = false,
+                            QuestionId = 5002,
+                            Text = "Jag öppnade en dörr"
+                        },
+                        new
+                        {
+                            Id = 20009,
+                            IsCorrect = false,
+                            QuestionId = 5003,
+                            Text = "Jag tvättar kläder just nu"
+                        },
+                        new
+                        {
+                            Id = 20010,
+                            IsCorrect = false,
+                            QuestionId = 5003,
+                            Text = "Jag tvättade kläder"
+                        },
+                        new
+                        {
+                            Id = 20011,
+                            IsCorrect = true,
+                            QuestionId = 5003,
+                            Text = "Jag ska tvätta kläder"
+                        },
+                        new
+                        {
+                            Id = 20012,
+                            IsCorrect = false,
+                            QuestionId = 5003,
+                            Text = "Jag ska öppna en dörr"
+                        },
+                        new
+                        {
+                            Id = 20013,
+                            IsCorrect = true,
+                            QuestionId = 5004,
+                            Text = "Jag öppnar en dörr just nu"
+                        },
+                        new
+                        {
+                            Id = 20014,
+                            IsCorrect = false,
+                            QuestionId = 5004,
+                            Text = "Jag öppnade en dörr"
+                        },
+                        new
+                        {
+                            Id = 20015,
+                            IsCorrect = false,
+                            QuestionId = 5004,
+                            Text = "Jag ska öppna en dörr"
+                        },
+                        new
+                        {
+                            Id = 20016,
+                            IsCorrect = false,
+                            QuestionId = 5004,
+                            Text = "Jag stänger en dörr just nu"
+                        },
+                        new
+                        {
+                            Id = 20017,
+                            IsCorrect = false,
+                            QuestionId = 5005,
+                            Text = "Jag öppnar en dörr just nu"
+                        },
+                        new
+                        {
+                            Id = 20018,
+                            IsCorrect = true,
+                            QuestionId = 5005,
+                            Text = "Jag öppnade en dörr"
+                        },
+                        new
+                        {
+                            Id = 20019,
+                            IsCorrect = false,
+                            QuestionId = 5005,
+                            Text = "Jag ska öppna en dörr"
+                        },
+                        new
+                        {
+                            Id = 20020,
+                            IsCorrect = false,
+                            QuestionId = 5005,
+                            Text = "Jag stängde en dörr"
+                        },
+                        new
+                        {
+                            Id = 20021,
+                            IsCorrect = false,
+                            QuestionId = 5006,
+                            Text = "Jag öppnar en dörr just nu"
+                        },
+                        new
+                        {
+                            Id = 20022,
+                            IsCorrect = false,
+                            QuestionId = 5006,
+                            Text = "Jag öppnade en dörr"
+                        },
+                        new
+                        {
+                            Id = 20023,
+                            IsCorrect = true,
+                            QuestionId = 5006,
+                            Text = "Jag ska öppna en dörr"
+                        },
+                        new
+                        {
+                            Id = 20024,
+                            IsCorrect = false,
+                            QuestionId = 5006,
+                            Text = "Jag ska stänga en dörr"
+                        },
+                        new
+                        {
+                            Id = 20025,
+                            IsCorrect = true,
+                            QuestionId = 5007,
+                            Text = "Jag stänger en dörr just nu"
+                        },
+                        new
+                        {
+                            Id = 20026,
+                            IsCorrect = false,
+                            QuestionId = 5007,
+                            Text = "Jag stängde en dörr"
+                        },
+                        new
+                        {
+                            Id = 20027,
+                            IsCorrect = false,
+                            QuestionId = 5007,
+                            Text = "Jag ska stänga en dörr"
+                        },
+                        new
+                        {
+                            Id = 20028,
+                            IsCorrect = false,
+                            QuestionId = 5007,
+                            Text = "Jag väntar just nu"
+                        },
+                        new
+                        {
+                            Id = 20029,
+                            IsCorrect = false,
+                            QuestionId = 5008,
+                            Text = "Jag stänger en dörr just nu"
+                        },
+                        new
+                        {
+                            Id = 20030,
+                            IsCorrect = true,
+                            QuestionId = 5008,
+                            Text = "Jag stängde en dörr"
+                        },
+                        new
+                        {
+                            Id = 20031,
+                            IsCorrect = false,
+                            QuestionId = 5008,
+                            Text = "Jag ska stänga en dörr"
+                        },
+                        new
+                        {
+                            Id = 20032,
+                            IsCorrect = false,
+                            QuestionId = 5008,
+                            Text = "Jag väntade"
+                        },
+                        new
+                        {
+                            Id = 20033,
+                            IsCorrect = false,
+                            QuestionId = 5009,
+                            Text = "Jag stänger en dörr just nu"
+                        },
+                        new
+                        {
+                            Id = 20034,
+                            IsCorrect = false,
+                            QuestionId = 5009,
+                            Text = "Jag stängde en dörr"
+                        },
+                        new
+                        {
+                            Id = 20035,
+                            IsCorrect = true,
+                            QuestionId = 5009,
+                            Text = "Jag ska stänga en dörr"
+                        },
+                        new
+                        {
+                            Id = 20036,
+                            IsCorrect = false,
+                            QuestionId = 5009,
+                            Text = "Jag ska vänta"
+                        },
+                        new
+                        {
+                            Id = 20037,
+                            IsCorrect = true,
+                            QuestionId = 5010,
+                            Text = "Jag väntar just nu"
+                        },
+                        new
+                        {
+                            Id = 20038,
+                            IsCorrect = false,
+                            QuestionId = 5010,
+                            Text = "Jag väntade"
+                        },
+                        new
+                        {
+                            Id = 20039,
+                            IsCorrect = false,
+                            QuestionId = 5010,
+                            Text = "Jag ska vänta"
+                        },
+                        new
+                        {
+                            Id = 20040,
+                            IsCorrect = false,
+                            QuestionId = 5010,
+                            Text = "Jag tvättar kläder just nu"
+                        },
+                        new
+                        {
+                            Id = 20041,
+                            IsCorrect = false,
+                            QuestionId = 5011,
+                            Text = "Jag väntar just nu"
+                        },
+                        new
+                        {
+                            Id = 20042,
+                            IsCorrect = true,
+                            QuestionId = 5011,
+                            Text = "Jag väntade"
+                        },
+                        new
+                        {
+                            Id = 20043,
+                            IsCorrect = false,
+                            QuestionId = 5011,
+                            Text = "Jag ska vänta"
+                        },
+                        new
+                        {
+                            Id = 20044,
+                            IsCorrect = false,
+                            QuestionId = 5011,
+                            Text = "Jag tvättade kläder"
+                        },
+                        new
+                        {
+                            Id = 20045,
+                            IsCorrect = false,
+                            QuestionId = 5012,
+                            Text = "Jag väntar just nu"
+                        },
+                        new
+                        {
+                            Id = 20046,
+                            IsCorrect = false,
+                            QuestionId = 5012,
+                            Text = "Jag väntade"
+                        },
+                        new
+                        {
+                            Id = 20047,
+                            IsCorrect = true,
+                            QuestionId = 5012,
+                            Text = "Jag ska vänta"
+                        },
+                        new
+                        {
+                            Id = 20048,
+                            IsCorrect = false,
+                            QuestionId = 5012,
+                            Text = "Jag ska tvätta kläder"
+                        },
+                        new
+                        {
+                            Id = 12001,
+                            IsCorrect = true,
+                            QuestionId = 3001,
+                            Text = "Jag är hungrig"
+                        },
+                        new
+                        {
+                            Id = 12002,
+                            IsCorrect = false,
+                            QuestionId = 3001,
+                            Text = "Jag är törstig"
+                        },
+                        new
+                        {
+                            Id = 12003,
+                            IsCorrect = false,
+                            QuestionId = 3001,
+                            Text = "Det är gott"
+                        },
+                        new
+                        {
+                            Id = 12004,
+                            IsCorrect = false,
+                            QuestionId = 3001,
+                            Text = "Jag är mätt"
+                        },
+                        new
+                        {
+                            Id = 12005,
+                            IsCorrect = false,
+                            QuestionId = 3002,
+                            Text = "Jag är hungrig"
+                        },
+                        new
+                        {
+                            Id = 12006,
+                            IsCorrect = true,
+                            QuestionId = 3002,
+                            Text = "Jag är törstig"
+                        },
+                        new
+                        {
+                            Id = 12007,
+                            IsCorrect = false,
+                            QuestionId = 3002,
+                            Text = "Det är gott"
+                        },
+                        new
+                        {
+                            Id = 12008,
+                            IsCorrect = false,
+                            QuestionId = 3002,
+                            Text = "Jag är mätt"
+                        },
+                        new
+                        {
+                            Id = 12009,
+                            IsCorrect = false,
+                            QuestionId = 3003,
+                            Text = "Jag är hungrig"
+                        },
+                        new
+                        {
+                            Id = 12010,
+                            IsCorrect = false,
+                            QuestionId = 3003,
+                            Text = "Jag är törstig"
+                        },
+                        new
+                        {
+                            Id = 12011,
+                            IsCorrect = true,
+                            QuestionId = 3003,
+                            Text = "Det är gott"
+                        },
+                        new
+                        {
+                            Id = 12012,
+                            IsCorrect = false,
+                            QuestionId = 3003,
+                            Text = "Jag är mätt"
+                        },
+                        new
+                        {
+                            Id = 12013,
+                            IsCorrect = false,
+                            QuestionId = 3004,
+                            Text = "Jag är hungrig"
+                        },
+                        new
+                        {
+                            Id = 12014,
+                            IsCorrect = false,
+                            QuestionId = 3004,
+                            Text = "Jag är törstig"
+                        },
+                        new
+                        {
+                            Id = 12015,
+                            IsCorrect = false,
+                            QuestionId = 3004,
+                            Text = "Det är gott"
+                        },
+                        new
+                        {
+                            Id = 12016,
+                            IsCorrect = true,
+                            QuestionId = 3004,
+                            Text = "Jag är mätt"
+                        },
+                        new
+                        {
+                            Id = 12017,
+                            IsCorrect = true,
+                            QuestionId = 3005,
+                            Text = "Var ligger marknaden?"
+                        },
+                        new
+                        {
+                            Id = 12018,
+                            IsCorrect = false,
+                            QuestionId = 3005,
+                            Text = "Jag vill ha den här"
+                        },
+                        new
+                        {
+                            Id = 12019,
+                            IsCorrect = false,
+                            QuestionId = 3005,
+                            Text = "Det är dyrt"
+                        },
+                        new
+                        {
+                            Id = 12020,
+                            IsCorrect = false,
+                            QuestionId = 3005,
+                            Text = "Jag vill inte ha den"
+                        },
+                        new
+                        {
+                            Id = 12021,
+                            IsCorrect = false,
+                            QuestionId = 3006,
+                            Text = "Var ligger marknaden?"
+                        },
+                        new
+                        {
+                            Id = 12022,
+                            IsCorrect = true,
+                            QuestionId = 3006,
+                            Text = "Jag vill ha den här"
+                        },
+                        new
+                        {
+                            Id = 12023,
+                            IsCorrect = false,
+                            QuestionId = 3006,
+                            Text = "Det är dyrt"
+                        },
+                        new
+                        {
+                            Id = 12024,
+                            IsCorrect = false,
+                            QuestionId = 3006,
+                            Text = "Jag vill inte ha den"
+                        },
+                        new
+                        {
+                            Id = 12025,
+                            IsCorrect = false,
+                            QuestionId = 3007,
+                            Text = "Var ligger marknaden?"
+                        },
+                        new
+                        {
+                            Id = 12026,
+                            IsCorrect = false,
+                            QuestionId = 3007,
+                            Text = "Jag vill ha den här"
+                        },
+                        new
+                        {
+                            Id = 12027,
+                            IsCorrect = true,
+                            QuestionId = 3007,
+                            Text = "Det är dyrt"
+                        },
+                        new
+                        {
+                            Id = 12028,
+                            IsCorrect = false,
+                            QuestionId = 3007,
+                            Text = "Jag vill inte ha den"
+                        },
+                        new
+                        {
+                            Id = 12029,
+                            IsCorrect = false,
+                            QuestionId = 3008,
+                            Text = "Var ligger marknaden?"
+                        },
+                        new
+                        {
+                            Id = 12030,
+                            IsCorrect = false,
+                            QuestionId = 3008,
+                            Text = "Jag vill ha den här"
+                        },
+                        new
+                        {
+                            Id = 12031,
+                            IsCorrect = false,
+                            QuestionId = 3008,
+                            Text = "Det är dyrt"
+                        },
+                        new
+                        {
+                            Id = 12032,
+                            IsCorrect = true,
+                            QuestionId = 3008,
+                            Text = "Jag vill inte ha den"
+                        },
+                        new
+                        {
+                            Id = 12033,
+                            IsCorrect = true,
+                            QuestionId = 3009,
+                            Text = "Till vänster"
+                        },
+                        new
+                        {
+                            Id = 12034,
+                            IsCorrect = false,
+                            QuestionId = 3009,
+                            Text = "Till höger"
+                        },
+                        new
+                        {
+                            Id = 12035,
+                            IsCorrect = false,
+                            QuestionId = 3009,
+                            Text = "Rakt fram"
+                        },
+                        new
+                        {
+                            Id = 12036,
+                            IsCorrect = false,
+                            QuestionId = 3009,
+                            Text = "Är det långt?"
+                        },
+                        new
+                        {
+                            Id = 12037,
+                            IsCorrect = false,
+                            QuestionId = 3010,
+                            Text = "Till vänster"
+                        },
+                        new
+                        {
+                            Id = 12038,
+                            IsCorrect = true,
+                            QuestionId = 3010,
+                            Text = "Till höger"
+                        },
+                        new
+                        {
+                            Id = 12039,
+                            IsCorrect = false,
+                            QuestionId = 3010,
+                            Text = "Rakt fram"
+                        },
+                        new
+                        {
+                            Id = 12040,
+                            IsCorrect = false,
+                            QuestionId = 3010,
+                            Text = "Är det långt?"
+                        },
+                        new
+                        {
+                            Id = 12041,
+                            IsCorrect = false,
+                            QuestionId = 3011,
+                            Text = "Till vänster"
+                        },
+                        new
+                        {
+                            Id = 12042,
+                            IsCorrect = false,
+                            QuestionId = 3011,
+                            Text = "Till höger"
+                        },
+                        new
+                        {
+                            Id = 12043,
+                            IsCorrect = true,
+                            QuestionId = 3011,
+                            Text = "Rakt fram"
+                        },
+                        new
+                        {
+                            Id = 12044,
+                            IsCorrect = false,
+                            QuestionId = 3011,
+                            Text = "Är det långt?"
+                        },
+                        new
+                        {
+                            Id = 12045,
+                            IsCorrect = false,
+                            QuestionId = 3012,
+                            Text = "Till vänster"
+                        },
+                        new
+                        {
+                            Id = 12046,
+                            IsCorrect = false,
+                            QuestionId = 3012,
+                            Text = "Till höger"
+                        },
+                        new
+                        {
+                            Id = 12047,
+                            IsCorrect = false,
+                            QuestionId = 3012,
+                            Text = "Rakt fram"
+                        },
+                        new
+                        {
+                            Id = 12048,
+                            IsCorrect = true,
+                            QuestionId = 3012,
+                            Text = "Är det långt?"
+                        },
+                        new
+                        {
+                            Id = 12049,
+                            IsCorrect = true,
+                            QuestionId = 3013,
+                            Text = "I går"
+                        },
+                        new
+                        {
+                            Id = 12050,
+                            IsCorrect = false,
+                            QuestionId = 3013,
+                            Text = "I dag"
+                        },
+                        new
+                        {
+                            Id = 12051,
+                            IsCorrect = false,
+                            QuestionId = 3013,
+                            Text = "I morgon"
+                        },
+                        new
+                        {
+                            Id = 12052,
+                            IsCorrect = false,
+                            QuestionId = 3013,
+                            Text = "Vad är klockan?"
+                        },
+                        new
+                        {
+                            Id = 12053,
+                            IsCorrect = false,
+                            QuestionId = 3014,
+                            Text = "I går"
+                        },
+                        new
+                        {
+                            Id = 12054,
+                            IsCorrect = true,
+                            QuestionId = 3014,
+                            Text = "I dag"
+                        },
+                        new
+                        {
+                            Id = 12055,
+                            IsCorrect = false,
+                            QuestionId = 3014,
+                            Text = "I morgon"
+                        },
+                        new
+                        {
+                            Id = 12056,
+                            IsCorrect = false,
+                            QuestionId = 3014,
+                            Text = "Vad är klockan?"
+                        },
+                        new
+                        {
+                            Id = 12057,
+                            IsCorrect = false,
+                            QuestionId = 3015,
+                            Text = "I går"
+                        },
+                        new
+                        {
+                            Id = 12058,
+                            IsCorrect = false,
+                            QuestionId = 3015,
+                            Text = "I dag"
+                        },
+                        new
+                        {
+                            Id = 12059,
+                            IsCorrect = true,
+                            QuestionId = 3015,
+                            Text = "I morgon"
+                        },
+                        new
+                        {
+                            Id = 12060,
+                            IsCorrect = false,
+                            QuestionId = 3015,
+                            Text = "Vad är klockan?"
+                        },
+                        new
+                        {
+                            Id = 12061,
+                            IsCorrect = false,
+                            QuestionId = 3016,
+                            Text = "I går"
+                        },
+                        new
+                        {
+                            Id = 12062,
+                            IsCorrect = false,
+                            QuestionId = 3016,
+                            Text = "I dag"
+                        },
+                        new
+                        {
+                            Id = 12063,
+                            IsCorrect = false,
+                            QuestionId = 3016,
+                            Text = "I morgon"
+                        },
+                        new
+                        {
+                            Id = 12064,
+                            IsCorrect = true,
+                            QuestionId = 3016,
+                            Text = "Vad är klockan?"
+                        },
+                        new
+                        {
                             Id = 17,
                             IsCorrect = true,
                             QuestionId = 5,
@@ -2359,22 +3647,120 @@ namespace Infrastructure.Migrations
                         {
                             Id = 2001,
                             CourseId = 1,
-                            Order = 17,
+                            Order = 21,
                             Title = "Äta – jag i tre tidsformer"
                         },
                         new
                         {
                             Id = 2002,
                             CourseId = 1,
-                            Order = 18,
+                            Order = 25,
                             Title = "Gå – jag i tre tidsformer"
                         },
                         new
                         {
                             Id = 2003,
                             CourseId = 1,
-                            Order = 19,
+                            Order = 32,
                             Title = "Prata – jag i tre tidsformer"
+                        },
+                        new
+                        {
+                            Id = 4001,
+                            CourseId = 1,
+                            Order = 22,
+                            Title = "Dricka vatten – jag i tre tidsformer"
+                        },
+                        new
+                        {
+                            Id = 4002,
+                            CourseId = 1,
+                            Order = 30,
+                            Title = "Arbeta – jag i tre tidsformer"
+                        },
+                        new
+                        {
+                            Id = 4003,
+                            CourseId = 1,
+                            Order = 24,
+                            Title = "Laga mat – jag i tre tidsformer"
+                        },
+                        new
+                        {
+                            Id = 4004,
+                            CourseId = 1,
+                            Order = 31,
+                            Title = "Läsa en bok – jag i tre tidsformer"
+                        },
+                        new
+                        {
+                            Id = 4005,
+                            CourseId = 1,
+                            Order = 23,
+                            Title = "Köpa bröd – jag i tre tidsformer"
+                        },
+                        new
+                        {
+                            Id = 4006,
+                            CourseId = 1,
+                            Order = 33,
+                            Title = "Tala tigrinja – jag i tre tidsformer"
+                        },
+                        new
+                        {
+                            Id = 5001,
+                            CourseId = 1,
+                            Order = 29,
+                            Title = "Tvätta kläder – jag i tre tidsformer"
+                        },
+                        new
+                        {
+                            Id = 5002,
+                            CourseId = 1,
+                            Order = 27,
+                            Title = "Öppna en dörr – jag i tre tidsformer"
+                        },
+                        new
+                        {
+                            Id = 5003,
+                            CourseId = 1,
+                            Order = 28,
+                            Title = "Stänga en dörr – jag i tre tidsformer"
+                        },
+                        new
+                        {
+                            Id = 5004,
+                            CourseId = 1,
+                            Order = 26,
+                            Title = "Vänta – jag i tre tidsformer"
+                        },
+                        new
+                        {
+                            Id = 3001,
+                            CourseId = 1,
+                            Order = 17,
+                            Title = "Runt matbordet"
+                        },
+                        new
+                        {
+                            Id = 3002,
+                            CourseId = 1,
+                            Order = 18,
+                            Title = "På marknaden"
+                        },
+                        new
+                        {
+                            Id = 3003,
+                            CourseId = 1,
+                            Order = 19,
+                            Title = "Hitta rätt i stan"
+                        },
+                        new
+                        {
+                            Id = 3004,
+                            CourseId = 1,
+                            Order = 20,
+                            Title = "När ska vi ses?"
                         },
                         new
                         {
@@ -3127,6 +4513,556 @@ namespace Infrastructure.Migrations
                             TenseReviewed = true,
                             Text = "",
                             TimeReference = 3
+                        },
+                        new
+                        {
+                            Id = 4001,
+                            Audience = 4,
+                            LatinText = "may yseti aleku",
+                            LessonId = 4001,
+                            TenseContext = "Du har glaset vid munnen. Berätta vad du gör.",
+                            TenseGroup = "Dricka vatten – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här används pågående nutid med aleku. Det är inte samma sak som att säga vad man brukar göra. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 1
+                        },
+                        new
+                        {
+                            Id = 4002,
+                            Audience = 4,
+                            LatinText = "may setye",
+                            LessonId = 4001,
+                            TenseContext = "Glaset är tomt och någon frågar vad du drack till maten.",
+                            TenseGroup = "Dricka vatten – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här handlar det om en avslutad händelse. Samma form kan i ett annat sammanhang motsvara svenskans har gjort. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 2
+                        },
+                        new
+                        {
+                            Id = 4003,
+                            Audience = 4,
+                            LatinText = "may kseti eye",
+                            LessonId = 4001,
+                            TenseContext = "Du har fyllt flaskan inför pausen. Berätta vad du ska dricka.",
+                            TenseGroup = "Dricka vatten – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här används framtidsformen med k- och eye för något som ska hända senare. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 3
+                        },
+                        new
+                        {
+                            Id = 4004,
+                            Audience = 4,
+                            LatinText = "yserh aleku",
+                            LessonId = 4002,
+                            TenseContext = "En vän ringer mitt under ditt arbetspass. Förklara vad du gör.",
+                            TenseGroup = "Arbeta – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här används pågående nutid med aleku. Det är inte samma sak som att säga vad man brukar göra. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 1
+                        },
+                        new
+                        {
+                            Id = 4005,
+                            Audience = 4,
+                            LatinText = "serihe",
+                            LessonId = 4002,
+                            TenseContext = "Ditt pass är slut. Berätta vad du gjorde tidigare.",
+                            TenseGroup = "Arbeta – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här handlar det om en avslutad händelse. Samma form kan i ett annat sammanhang motsvara svenskans har gjort. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 2
+                        },
+                        new
+                        {
+                            Id = 4006,
+                            Audience = 4,
+                            LatinText = "kserh eye",
+                            LessonId = 4002,
+                            TenseContext = "Passet börjar efter lunch. Berätta vad du ska göra.",
+                            TenseGroup = "Arbeta – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här används framtidsformen med k- och eye för något som ska hända senare. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 3
+                        },
+                        new
+                        {
+                            Id = 4007,
+                            Audience = 4,
+                            LatinText = "mgbi yserh aleku",
+                            LessonId = 4003,
+                            TenseContext = "Du står vid spisen och rör om i grytan. Vad håller du på med?",
+                            TenseGroup = "Laga mat – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här används pågående nutid med aleku. Det är inte samma sak som att säga vad man brukar göra. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 1
+                        },
+                        new
+                        {
+                            Id = 4008,
+                            Audience = 4,
+                            LatinText = "mgbi serihe",
+                            LessonId = 4003,
+                            TenseContext = "Grytan står färdig på bordet. Berätta vad du gjorde före middagen.",
+                            TenseGroup = "Laga mat – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här handlar det om en avslutad händelse. Samma form kan i ett annat sammanhang motsvara svenskans har gjort. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 2
+                        },
+                        new
+                        {
+                            Id = 4009,
+                            Audience = 4,
+                            LatinText = "mgbi kserh eye",
+                            LessonId = 4003,
+                            TenseContext = "Du har handlat men ännu inte börjat med middagen. Berätta om din plan.",
+                            TenseGroup = "Laga mat – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här används framtidsformen med k- och eye för något som ska hända senare. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 3
+                        },
+                        new
+                        {
+                            Id = 4010,
+                            Audience = 4,
+                            LatinText = "mets'haf yenbib aleku",
+                            LessonId = 4004,
+                            TenseContext = "Du är mitt i ett kapitel. Berätta vad du gör.",
+                            TenseGroup = "Läsa en bok – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här används pågående nutid med aleku. Det är inte samma sak som att säga vad man brukar göra. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 1
+                        },
+                        new
+                        {
+                            Id = 4011,
+                            Audience = 4,
+                            LatinText = "mets'haf anbibe",
+                            LessonId = 4004,
+                            TenseContext = "Du har läst ut boken. Vad gjorde du på tåget?",
+                            TenseGroup = "Läsa en bok – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här handlar det om en avslutad händelse. Samma form kan i ett annat sammanhang motsvara svenskans har gjort. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 2
+                        },
+                        new
+                        {
+                            Id = 4012,
+                            Audience = 4,
+                            LatinText = "mets'haf kenbib eye",
+                            LessonId = 4004,
+                            TenseContext = "Du packar en bok till tågresan. Vad ska du göra ombord?",
+                            TenseGroup = "Läsa en bok – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här används framtidsformen med k- och eye för något som ska hända senare. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 3
+                        },
+                        new
+                        {
+                            Id = 4013,
+                            Audience = 4,
+                            LatinText = "bani ygez'i aleku",
+                            LessonId = 4005,
+                            TenseContext = "Du står i kassan på bageriet och betalar. Vad gör du?",
+                            TenseGroup = "Köpa bröd – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här används pågående nutid med aleku. Det är inte samma sak som att säga vad man brukar göra. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 1
+                        },
+                        new
+                        {
+                            Id = 4014,
+                            Audience = 4,
+                            LatinText = "bani gezi'e",
+                            LessonId = 4005,
+                            TenseContext = "Du kommer hem från bageriet med en påse. Berätta vad du gjorde.",
+                            TenseGroup = "Köpa bröd – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här handlar det om en avslutad händelse. Samma form kan i ett annat sammanhang motsvara svenskans har gjort. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 2
+                        },
+                        new
+                        {
+                            Id = 4015,
+                            Audience = 4,
+                            LatinText = "bani kgez'i eye",
+                            LessonId = 4005,
+                            TenseContext = "Brödet hemma är slut. Berätta vad du ska göra på vägen hem.",
+                            TenseGroup = "Köpa bröd – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här används framtidsformen med k- och eye för något som ska hända senare. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 3
+                        },
+                        new
+                        {
+                            Id = 4016,
+                            Audience = 4,
+                            LatinText = "tigrigna yzareb aleku",
+                            LessonId = 4006,
+                            TenseContext = "Du är mitt i ett samtal. Berätta vilket språk du talar just nu.",
+                            TenseGroup = "Tala tigrinja – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här används pågående nutid med aleku. Det är inte samma sak som att säga vad man brukar göra. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 1
+                        },
+                        new
+                        {
+                            Id = 4017,
+                            Audience = 4,
+                            LatinText = "tigrigna tezaribe",
+                            LessonId = 4006,
+                            TenseContext = "Språkcaféet är slut. Berätta vilket språk du talade där.",
+                            TenseGroup = "Tala tigrinja – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här handlar det om en avslutad händelse. Samma form kan i ett annat sammanhang motsvara svenskans har gjort. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 2
+                        },
+                        new
+                        {
+                            Id = 4018,
+                            Audience = 4,
+                            LatinText = "tigrigna kzareb eye",
+                            LessonId = 4006,
+                            TenseContext = "Du är på väg till ett språkcafé. Berätta vilket språk du tänker tala.",
+                            TenseGroup = "Tala tigrinja – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här används framtidsformen med k- och eye för något som ska hända senare. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 3
+                        },
+                        new
+                        {
+                            Id = 5001,
+                            Audience = 4,
+                            LatinText = "kdan yhatsb aleku",
+                            LessonId = 5001,
+                            TenseContext = "Du står med händerna i tvättbaljan och gnuggar en skjorta. Vad gör du?",
+                            TenseGroup = "Tvätta kläder – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här används pågående nutid med aleku. Det är inte samma sak som att säga vad man brukar göra. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 1
+                        },
+                        new
+                        {
+                            Id = 5002,
+                            Audience = 4,
+                            LatinText = "kdan hatsibe",
+                            LessonId = 5001,
+                            TenseContext = "Kläderna hänger på tork. Vad gjorde du i morse?",
+                            TenseGroup = "Tvätta kläder – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här handlar det om en avslutad händelse. Samma form kan i ett annat sammanhang motsvara svenskans har gjort. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 2
+                        },
+                        new
+                        {
+                            Id = 5003,
+                            Audience = 4,
+                            LatinText = "kdan khatsb eye",
+                            LessonId = 5001,
+                            TenseContext = "Tvättkorgen är full. Vad ska du göra efter frukost?",
+                            TenseGroup = "Tvätta kläder – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här används framtidsformen med k- och eye för något som ska hända senare. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 3
+                        },
+                        new
+                        {
+                            Id = 5004,
+                            Audience = 4,
+                            LatinText = "ma'tso ykheft aleku",
+                            LessonId = 5002,
+                            TenseContext = "Din vän står utanför. Du trycker ner handtaget och drar dörren mot dig. Vad gör du?",
+                            TenseGroup = "Öppna en dörr – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här används pågående nutid med aleku. Det är inte samma sak som att säga vad man brukar göra. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 1
+                        },
+                        new
+                        {
+                            Id = 5005,
+                            Audience = 4,
+                            LatinText = "ma'tso kefite",
+                            LessonId = 5002,
+                            TenseContext = "Din vän har kommit in. Vad gjorde du för att släppa in henne?",
+                            TenseGroup = "Öppna en dörr – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här handlar det om en avslutad händelse. Samma form kan i ett annat sammanhang motsvara svenskans har gjort. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 2
+                        },
+                        new
+                        {
+                            Id = 5006,
+                            Audience = 4,
+                            LatinText = "ma'tso kkheft eye",
+                            LessonId = 5002,
+                            TenseContext = "Det ringer på. Du sitter kvar vid bordet. Vad ska du göra för att släppa in din vän?",
+                            TenseGroup = "Öppna en dörr – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här används framtidsformen med k- och eye för något som ska hända senare. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 3
+                        },
+                        new
+                        {
+                            Id = 5007,
+                            Audience = 4,
+                            LatinText = "ma'tso y'atsu aleku",
+                            LessonId = 5003,
+                            TenseContext = "Du drar igen dörren. Medan den rör sig frågar din vän vad du gör.",
+                            TenseGroup = "Stänga en dörr – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här används pågående nutid med aleku. Det är inte samma sak som att säga vad man brukar göra. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 1
+                        },
+                        new
+                        {
+                            Id = 5008,
+                            Audience = 4,
+                            LatinText = "ma'tso 'atsiye",
+                            LessonId = 5003,
+                            TenseContext = "Nu är dörren stängd och det har slutat dra. Vad gjorde du?",
+                            TenseGroup = "Stänga en dörr – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här handlar det om en avslutad händelse. Samma form kan i ett annat sammanhang motsvara svenskans har gjort. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 2
+                        },
+                        new
+                        {
+                            Id = 5009,
+                            Audience = 4,
+                            LatinText = "ma'tso k'atsu eye",
+                            LessonId = 5003,
+                            TenseContext = "Det drar från hallen. Dörren står öppen och du är på väg dit. Vad ska du göra?",
+                            TenseGroup = "Stänga en dörr – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här används framtidsformen med k- och eye för något som ska hända senare. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 3
+                        },
+                        new
+                        {
+                            Id = 5010,
+                            Audience = 4,
+                            LatinText = "ytsbe aleku",
+                            LessonId = 5004,
+                            TenseContext = "Du står vid hållplatsen och bussen har ännu inte kommit. Vad gör du?",
+                            TenseGroup = "Vänta – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här används pågående nutid med aleku. Det är inte samma sak som att säga vad man brukar göra. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 1
+                        },
+                        new
+                        {
+                            Id = 5011,
+                            Audience = 4,
+                            LatinText = "tetsebiye",
+                            LessonId = 5004,
+                            TenseContext = "Nu sitter du på bussen. Vad gjorde du vid hållplatsen innan du steg på?",
+                            TenseGroup = "Vänta – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här handlar det om en avslutad händelse. Samma form kan i ett annat sammanhang motsvara svenskans har gjort. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 2
+                        },
+                        new
+                        {
+                            Id = 5012,
+                            Audience = 4,
+                            LatinText = "ktsbe eye",
+                            LessonId = 5004,
+                            TenseContext = "Du är på väg till hållplatsen. Vad ska du göra där tills bussen kommer?",
+                            TenseGroup = "Vänta – jag",
+                            TenseNotes = "Verbet står i jag-form även när ane inte sägs. Här används framtidsformen med k- och eye för något som ska hända senare. Källunderlag: The Essential Guide to Tigrinya (2019), tempusavsnitt och verblista. Egen lärargranskning återstår.",
+                            TenseReviewed = true,
+                            Text = "",
+                            TimeReference = 3
+                        },
+                        new
+                        {
+                            Id = 3001,
+                            Audience = 4,
+                            LatinText = "temye",
+                            LessonId = 3001,
+                            TenseReviewed = false,
+                            Text = "",
+                            TimeReference = 0
+                        },
+                        new
+                        {
+                            Id = 3002,
+                            Audience = 4,
+                            LatinText = "tsemi'e",
+                            LessonId = 3001,
+                            TenseReviewed = false,
+                            Text = "",
+                            TimeReference = 0
+                        },
+                        new
+                        {
+                            Id = 3003,
+                            Audience = 4,
+                            LatinText = "tu'um eyu",
+                            LessonId = 3001,
+                            TenseReviewed = false,
+                            Text = "",
+                            TimeReference = 0
+                        },
+                        new
+                        {
+                            Id = 3004,
+                            Audience = 4,
+                            LatinText = "tsegibe",
+                            LessonId = 3001,
+                            TenseReviewed = false,
+                            Text = "",
+                            TimeReference = 0
+                        },
+                        new
+                        {
+                            Id = 3005,
+                            Audience = 4,
+                            LatinText = "edaga abey alo?",
+                            LessonId = 3002,
+                            TenseReviewed = false,
+                            Text = "",
+                            TimeReference = 0
+                        },
+                        new
+                        {
+                            Id = 3006,
+                            Audience = 4,
+                            LatinText = "ezi edeli",
+                            LessonId = 3002,
+                            TenseReviewed = false,
+                            Text = "",
+                            TimeReference = 0
+                        },
+                        new
+                        {
+                            Id = 3007,
+                            Audience = 4,
+                            LatinText = "kbur eyu",
+                            LessonId = 3002,
+                            TenseReviewed = false,
+                            Text = "",
+                            TimeReference = 0
+                        },
+                        new
+                        {
+                            Id = 3008,
+                            Audience = 4,
+                            LatinText = "aydelyon",
+                            LessonId = 3002,
+                            TenseReviewed = false,
+                            Text = "",
+                            TimeReference = 0
+                        },
+                        new
+                        {
+                            Id = 3009,
+                            Audience = 4,
+                            LatinText = "tsegam",
+                            LessonId = 3003,
+                            TenseReviewed = false,
+                            Text = "",
+                            TimeReference = 0
+                        },
+                        new
+                        {
+                            Id = 3010,
+                            Audience = 4,
+                            LatinText = "yeman",
+                            LessonId = 3003,
+                            TenseReviewed = false,
+                            Text = "",
+                            TimeReference = 0
+                        },
+                        new
+                        {
+                            Id = 3011,
+                            Audience = 4,
+                            LatinText = "bqetta",
+                            LessonId = 3003,
+                            TenseReviewed = false,
+                            Text = "",
+                            TimeReference = 0
+                        },
+                        new
+                        {
+                            Id = 3012,
+                            Audience = 4,
+                            LatinText = "rhuq dyu?",
+                            LessonId = 3003,
+                            TenseReviewed = false,
+                            Text = "",
+                            TimeReference = 0
+                        },
+                        new
+                        {
+                            Id = 3013,
+                            Audience = 4,
+                            LatinText = "tmali",
+                            LessonId = 3004,
+                            TenseReviewed = false,
+                            Text = "",
+                            TimeReference = 0
+                        },
+                        new
+                        {
+                            Id = 3014,
+                            Audience = 4,
+                            LatinText = "lomi",
+                            LessonId = 3004,
+                            TenseReviewed = false,
+                            Text = "",
+                            TimeReference = 0
+                        },
+                        new
+                        {
+                            Id = 3015,
+                            Audience = 4,
+                            LatinText = "tsbah",
+                            LessonId = 3004,
+                            TenseReviewed = false,
+                            Text = "",
+                            TimeReference = 0
+                        },
+                        new
+                        {
+                            Id = 3016,
+                            Audience = 4,
+                            LatinText = "se'at kndey koynu?",
+                            LessonId = 3004,
+                            TenseReviewed = false,
+                            Text = "",
+                            TimeReference = 0
                         },
                         new
                         {

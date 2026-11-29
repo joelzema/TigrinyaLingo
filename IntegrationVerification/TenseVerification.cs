@@ -21,8 +21,36 @@ internal static class TenseVerification
                 : JsonSerializer.Serialize(await db.UserProgresses.AsNoTracking().OrderBy(row => row.Id).ToListAsync());
         }
         var home = await Html("/Tenses", guest);
-        check((await guest.GetAsync("/Tenses")).IsSuccessStatusCode && new[] { "Äta – jag", "Gå – jag", "Prata – jag" }.All(home.Contains)
-            && !home.Contains("Tigrinjaexemplen förbereds"), "Tre verkliga verbgrupper visas offentligt");
+        check((await guest.GetAsync("/Tenses")).IsSuccessStatusCode && new[] { "Äta – jag", "Gå – jag", "Prata – jag", "Dricka vatten – jag", "Arbeta – jag", "Laga mat – jag", "Läsa en bok – jag", "Köpa bröd – jag", "Tala tigrinja – jag", "Tvätta kläder – jag", "Öppna en dörr – jag", "Stänga en dörr – jag", "Vänta – jag" }.All(home.Contains)
+            && !home.Contains("Tigrinjaexemplen förbereds"), "Tretton tidsformsgrupper visas offentligt");
+        foreach (var story in TenseStory.All)
+        {
+            check(home.Contains("story=" + story.Slug), $"Gäster hittar berättelsen {story.Title}");
+            using var storyDb = new ApplicationDbContext(options);
+            for (var i = 0; i < story.Prompts.Length; i++)
+            {
+                var prompt = story.Prompts[i];
+                var html = await Html($"/Tenses/Write?story={story.Slug}&step={i + 1}", guest);
+                var word = await storyDb.Questions.SingleAsync(q => q.Id == prompt.QuestionId);
+                var response = await guest.PostAsync($"/Tenses/CheckWriting?story={story.Slug}", new FormUrlEncodedContent(
+                    new Dictionary<string,string> { ["step"] = (i + 1).ToString(), ["answer"] = word.LatinText,
+                        ["__RequestVerificationToken"] = Input(html, "__RequestVerificationToken") }));
+                var corrected = WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync());
+                check(response.IsSuccessStatusCode && html.Contains(prompt.Context) && corrected.Contains("Rätt!") &&
+                    corrected.Contains(i == 2 ? "Berätta hela händelsen högt" : "Nästa situation"), $"Berättelsen {story.Title} rättar situation {i + 1}");
+            }
+        }
+        check((await guest.GetAsync("/Tenses/Write?story=finns-inte")).StatusCode == HttpStatusCode.NotFound,
+            "Okända berättelser ger 404");
+        var expectedTitles = new[] { "Äta – jag", "Dricka vatten – jag", "Köpa bröd – jag", "Laga mat – jag", "Gå – jag", "Vänta – jag", "Öppna en dörr – jag", "Stänga en dörr – jag", "Tvätta kläder – jag", "Arbeta – jag", "Läsa en bok – jag", "Prata – jag", "Tala tigrinja – jag" };
+        var headings = Regex.Matches(home, "<h3>(.*?)</h3>").Select(match => match.Groups[1].Value).ToList();
+        check(headings.Where(expectedTitles.Contains).SequenceEqual(expectedTitles), "Tidsformsöversikten följer kursens pedagogiska ordning");
+        using (var courseDb = new ApplicationDbContext(options))
+        {
+            var titles = await courseDb.Lessons.Where(l => l.CourseId == 1 && l.Order >= 21 && l.Order <= 33)
+                .OrderBy(l => l.Order).Select(l => l.Title).ToListAsync();
+            check(titles.SequenceEqual(expectedTitles.Select(title => title + " i tre tidsformer")), "Alla tretton tidsformslektioner ligger i följd");
+        }
         var progressBeforeLinks = await Snapshot(false);
         var reviewsBeforeLinks = await Snapshot(true);
         var learningPath = await Html("/Learn");
@@ -35,10 +63,10 @@ internal static class TenseVerification
             "Vanliga lektionsresultat visar inga orelaterade verbgrupper");
         using (var seedDb = new ApplicationDbContext(options))
         {
-            var seeds = await seedDb.Questions.Include(q => q.Choices).Where(q => q.Id >= 2001 && q.Id <= 2009).ToListAsync();
-            check(seeds.Count == 9 && seeds.All(q => TenseGuide.IsReviewed(q) && q.AudioFileName == null
+            var seeds = await seedDb.Questions.Include(q => q.Choices).Where(q => q.Id >= 2001 && q.Id <= 2009 || q.Id >= 4001 && q.Id <= 4018 || q.Id >= 5001 && q.Id <= 5012).ToListAsync();
+            check(seeds.Count == 39 && seeds.All(q => TenseGuide.IsReviewed(q) && q.AudioFileName == null
                 && q.Choices.Count == 4 && q.Choices.Count(c => c.IsCorrect) == 1 && q.Choices.Select(c => c.Text).Distinct().Count() == 4),
-                "Nio källkontrollerade tidsformer har sammanhang, fyra unika svar och inga ljudkopplingar");
+                "Alla 39 tidsformer har sammanhang, fyra unika svar och inga ljudkopplingar");
             foreach (var group in seeds.GroupBy(q => q.TenseGroup))
             {
                 check(group.Select(q => q.TimeReference).Distinct().Count() == 3, "Varje startverb har en form för nutid, dåtid och framtid");
@@ -63,6 +91,11 @@ internal static class TenseVerification
                 check(learningPath.Contains("/Tenses/Play/" + groupIdForLinks) && !otherLearningPath.Contains("/Tenses/Play/" + groupIdForLinks),
                     "Lärvägens träningslänkar följer den inloggade elevens upplåsningar");
                 var page = await Html("/Tenses/Details/" + group.Min(q => q.Id), guest);
+                var future = group.Single(q => q.TimeReference == TimeReference.Future);
+                var pastPosition = page.IndexOf(past.LatinText, StringComparison.Ordinal);
+                var presentPosition = page.IndexOf(present.LatinText, StringComparison.Ordinal);
+                check(pastPosition >= 0 && pastPosition < presentPosition && presentPosition < page.IndexOf(future.LatinText, StringComparison.Ordinal),
+                    "Jämförelsen går från dåtid via nutid till framtid");
                 check(group.All(q => page.Contains(q.LatinText) && page.Contains(q.TenseContext!)) && !Regex.IsMatch(page, @"[\u1200-\u139F]"),
                     "Verkliga jämförelsekort visar alla tre former och sammanhang med enbart latinsk tigrinja");
                 check((await client.GetAsync("/Tenses/Play/" + group.Min(q => q.Id))).IsSuccessStatusCode,

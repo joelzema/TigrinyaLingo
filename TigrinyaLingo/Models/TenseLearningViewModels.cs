@@ -41,6 +41,11 @@ public record TenseHomeViewModel(List<TenseGroupViewModel> Groups, List<TenseGro
 
 public static class TenseGuide
 {
+    public static IOrderedEnumerable<Question> InStudyOrder(IEnumerable<Question> questions) =>
+        questions.OrderBy(question => question.TimeReference switch {
+            TimeReference.Past => 1, TimeReference.Present => 2, TimeReference.Future => 3, _ => 0
+        }).ThenBy(question => question.Id);
+
     public static string? Label(TimeReference time) => time switch {
         TimeReference.Present => "Nutid", TimeReference.Past => "Dåtid", TimeReference.Future => "Framtid", _ => null
     };
@@ -77,4 +82,4 @@ public static class TenseGuide
 }
 
 public record TenseWritingTurn(int GroupId, string Title, int Step, string Context, string Meaning,
-    string Phrase, string Label, string? Attempt, bool Correct, string? Feedback);
+    string Phrase, string Label, string? Attempt, bool Correct, string? Feedback, string? Story = null, IReadOnlyList<TenseWordViewModel>? Recap = null);

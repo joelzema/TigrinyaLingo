@@ -33,36 +33,45 @@ public class TensesController(ApplicationDbContext context, TenseLearningStore c
         return group is null ? NotFound() : View(group);
     }
     [HttpGet]
-    public Task<IActionResult> Write(int id, int step = 1) => WritingTurn(id, step, null, false);
+    public Task<IActionResult> Write(int id, int step = 1, string? story = null) => WritingTurn(id, step, null, false, story);
 
     [HttpPost, ValidateAntiForgeryToken]
-    public Task<IActionResult> CheckWriting(int id, int step, string? answer) => WritingTurn(id, step, answer, true);
+    public Task<IActionResult> CheckWriting(int id, int step, string? answer, string? story = null) => WritingTurn(id, step, answer, true, story);
 
-    private async Task<IActionResult> WritingTurn(int id, int step, string? answer, bool submitted)
+    private async Task<IActionResult> WritingTurn(int id, int step, string? answer, bool submitted, string? story)
     {
         if (!ModelState.IsValid || step is < 1 or > 3 || answer?.Length > 500) return BadRequest();
-        var group = (await content.LoadAsync()).SingleOrDefault(g => g.Id == id && g.Issues.Count == 0);
+        var groups = await content.ModelsAsync(null, false);
+        var narrative = story is null ? null : TenseStory.All.SingleOrDefault(item => item.Slug == story);
+        if (story is not null && (narrative is null || !narrative.IsAvailable(groups))) return NotFound();
+        var prompt = narrative?.Prompts[step - 1];
+        var group = prompt is null ? groups.SingleOrDefault(g => g.Id == id)
+            : groups.Single(g => g.Words.Any(w => w.Id == prompt.QuestionId));
         if (group == null) return NotFound();
         var time = step switch {
             1 => Domain.Entities.TimeReference.Past,
             2 => Domain.Entities.TimeReference.Present,
             _ => Domain.Entities.TimeReference.Future
         };
-        var word = group.Questions.Single(q => q.TimeReference == time);
-        var label = TenseGuide.Label(time)!;
+        var word = prompt is null ? group.Words.Single(w => w.Hint!.Label == TenseGuide.Label(time))
+            : group.Words.Single(w => w.Id == prompt.QuestionId);
+        var label = word.Hint!.Label;
         var matched = submitted && !string.IsNullOrWhiteSpace(answer)
-            ? group.Questions.FirstOrDefault(q => PhraseUsageGuide.SameForm(q.LatinText, answer))
+            ? group.Words.FirstOrDefault(q => PhraseUsageGuide.SameForm(q.LatinText, answer))
             : null;
         var correct = matched == word;
         string? feedback = null;
         if (submitted)
         {
             feedback = correct ? $"Rätt! Du använde {label.ToLowerInvariant()}."
-                : matched != null ? $"Det du skrev är {TenseGuide.Label(matched.TimeReference)!.ToLowerInvariant()}. Här behövs {label.ToLowerInvariant()}. Försök igen."
+                : matched != null ? $"Det du skrev är {matched.Hint!.Label.ToLowerInvariant()}. Här behövs {label.ToLowerInvariant()}. Försök igen."
                 : "Prova kursens uttryck. Du kan öppna ledtråden om du vill.";
         }
-        return View("Write", new TenseWritingTurn(id, group.Title, step, word.TenseContext!,
-            word.Choices.Single(c => c.IsCorrect).Text, word.LatinText, label, answer, correct, feedback));
+        var recap = correct && step == 3 && narrative is not null
+            ? narrative.Prompts.Select(p => groups.SelectMany(g => g.Words).Single(w => w.Id == p.QuestionId)).ToList()
+            : null;
+        return View("Write", new TenseWritingTurn(id, narrative?.Title ?? group.Title, step, prompt?.Context ?? word.Hint.Context,
+            word.Meaning, word.LatinText, label, answer, correct, feedback, story, recap));
     }
 
     [HttpGet, Authorize]

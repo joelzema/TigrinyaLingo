@@ -12,17 +12,27 @@
             <p><strong lang="ti-Latn">@Model.Phrase</strong> · @Model.Meaning</p>
             @if (Model.Step < 3)
             {
-                <a class="btn btn-primary" asp-action="Write" asp-route-id="@Model.GroupId" asp-route-step="@(Model.Step + 1)">Nästa situation</a>
+                <a class="btn btn-primary" asp-action="Write" asp-route-id="@(Model.Story == null ? (int?)Model.GroupId : null)" asp-route-story="@Model.Story" asp-route-step="@(Model.Step + 1)">Nästa situation</a>
             }
             else
             {
-                <p>Du har använt samma verb i dåtid, nutid och framtid.</p>
-                <a class="btn btn-primary" asp-action="Index">Välj ett annat verb</a>
+                <p>@(Model.Story == null ? "Du har använt samma verb i dåtid, nutid och framtid." : "Du har berättat vad som hände, vad som pågår och vad du ska göra härnäst.")</p>
+                @if (Model.Recap is not null)
+                {
+                    <h3 class="h5">Berätta hela händelsen högt</h3>
+                    <ol>
+                        @foreach (var word in Model.Recap)
+                        {
+                            <li><strong lang="ti-Latn">@word.LatinText</strong> · @word.Meaning</li>
+                        }
+                    </ol>
+                }
+                <a class="btn btn-primary" asp-action="Index">@(Model.Story == null ? "Välj ett annat verb" : "Välj nästa övning")</a>
             }
         }
         else
         {
-            <form asp-action="CheckWriting" asp-route-id="@Model.GroupId" method="post">
+            <form asp-action="CheckWriting" asp-route-id="@(Model.Story == null ? (int?)Model.GroupId : null)" asp-route-story="@Model.Story" method="post">
                 <input type="hidden" name="step" value="@Model.Step" />
                 <label for="tense-answer">Svara på tigrinja</label>
                 <input id="tense-answer" name="answer" value="@Model.Attempt" class="form-control mb-3" required maxlength="500" autocomplete="off" spellcheck="false" />

@@ -15,7 +15,7 @@ public class TenseLearningStore(ApplicationDbContext context)
         var questions = await context.Questions.AsNoTracking().Include(question => question.Choices).Include(question => question.Lesson)
             .Where(question => question.TenseGroup != null && question.TenseGroup != "").OrderBy(question => question.Id).ToListAsync();
         return questions.GroupBy(question => GroupKey(question.TenseGroup!)).Select(group => {
-            var words = group.OrderBy(question => question.TimeReference).ThenBy(question => question.Id).ToList();
+            var words = TenseGuide.InStudyOrder(group).ToList();
             var issues = new List<string>();
             if (words.Count != 3 || new[] { TimeReference.Present, TimeReference.Past, TimeReference.Future }.Any(time => words.Count(question => question.TimeReference == time) != 1))
                 issues.Add("Gruppen behöver exakt en fras för nutid, en för dåtid och en för framtid.");
@@ -25,7 +25,8 @@ public class TenseLearningStore(ApplicationDbContext context)
             if (words.Select(question => PhraseUsageGuide.FormKey(question.LatinText)).Distinct().Count() != words.Count)
                 issues.Add("För den här övningen behöver de tre tigrinjasvaren vara olika.");
             return new TenseGroupContent(group.Min(question => question.Id), group.First().TenseGroup!, words, issues);
-        }).OrderBy(group => group.Title).ToList();
+        }).OrderBy(group => group.Questions.Min(q => (q.Lesson!.CourseId, q.Lesson.Order)))
+            .ThenBy(group => group.Id).ToList();
     }
 
     private async Task<HashSet<int>> CompletedAsync(string? userId) => userId is null ? new() :

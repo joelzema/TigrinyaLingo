@@ -10,6 +10,7 @@ namespace Infrastructure.Data
             ExtendedLearningSeedData.Configure(builder);
             ConversationLearningSeedData.Configure(builder);
             TenseLearningSeedData.Configure(builder);
+            EverydaySituationsSeed.Configure(builder);
 
             // Fasta ID:n låter EF lägga in innehållet en gång via en migration.
             // Fraskälla: https://www.omniglot.com/language/phrases/tigrinya.php

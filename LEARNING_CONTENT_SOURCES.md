@@ -100,7 +100,7 @@ Tilltalsmarkeringar avser mottagaren. Ingen ny inspelning hämtas. De nya korta 
 
 ## Första verbgrupperna (17 november 2026)
 
-Lektion 2001–2003, ordning 17–19: äta, gå och prata i jag-form. Frågor 2001–2009 och alternativ 8001–8036 är nya; migrationen ändrar inga äldre fraser eller framsteg. Inga ljud skapas eller hämtas.
+Lektion 2001–2003, ordning 21, 25 och 32: äta, gå och prata i jag-form. Frågor 2001–2009 och alternativ 8001–8036 är nya; migrationen ändrar inga äldre fraser eller framsteg. Inga ljud skapas eller hämtas.
 
 Språkunderlag:
 
@@ -112,3 +112,15 @@ Språkunderlag:
 Pågående nutid och framtid för prata konstrueras enligt bokens regel med dess angivna verbstam. Det är en tillämpning av grammatikunderlaget, inte ett påstående att alla meningar är ordagranna citat. Svenska situationer och förklaringar är nyformulerade. Latinsk notation anpassas till appens praktiska lässtöd (kh → k, alekhu → aleku, iye → eye); apostrof i äta markerar ett strupljud och dubbelt k i framtidsformen av gå behåller prefixet. Notationen är inte en fullständig uttalsguide. Nutidskorten gäller något som pågår, inte vanor. Gå avser förflyttning, inte specifikt gång till fots. Avslutad handling kan också motsvara svenskt perfekt beroende på sammanhang. Jag-formerna är desamma för manlig och kvinnlig talare.
 
 `TenseReviewed` betyder här kontroll mot dokumenterat språkunderlag. Egen lärargranskning återstår och detta anges i gränssnittet och på fraserna. Inför bred publicering bör en kunnig talare särskilt kontrollera regional naturlighet och latinskt lässtöd. Ändringar i redigeraren sparas direkt i databasen som tidigare.
+
+## Tidsformer om dryck, arbete, matlagning, läsning, inköp och språk
+
+De sex lektionsgrupperna tillämpar tempuskonstruktionerna i *The Essential Guide to Tigrinya* (länk ovan) på ord för vatten, arbete, mat, böcker, bröd och språk. Verblistan och matlagningsfrasen på s. 100 används som underlag. Fraserna är pedagogiska exempel i appens latinska notation. Lärargranskning av de fullständiga uttrycken återstår.
+
+## Tidsformer om tvätt, dörrar och väntan
+
+Underlaget är tempusavsnitten och verbposterna för tvätta, öppna, stänga och vänta i *The Essential Guide to Tigrinya* (länk ovan). Jämför också [kantonen Aargaus information på tigrinja](https://www.hallo-aargau.ch/ti/good-to-know/opening-hours--holidays) för användning av öppna och stänga. De tolv hela fraserna och de svenska övningarna är pedagogiska tillämpningar. En tigrinjalärares bedömning av uttryck och regionalt ordval återstår.
+
+## Vardagssituationer i lektion 17–20
+
+Underlag för uttryck och betydelser är Gezanas fraslistor för [mat och dryck](https://gezana.ai/tigrinya-phrases/food-and-drink), [inköp](https://gezana.ai/tigrinya-phrases/shopping), [vägbeskrivningar](https://gezana.ai/tigrinya-phrases/getting-around) och [dagar och tid](https://gezana.ai/tigrinya-phrases/days-and-time). Latinsk stavning kan variera. De svenska dialogerna och övningarna är skrivna för kursen. Granskning av en tigrinjalärare återstår.

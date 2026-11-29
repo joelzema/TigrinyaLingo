@@ -12,6 +12,58 @@
     const feedback = form.querySelector('[data-feedback]');
     const title = form.querySelector('[data-feedback-title]');
     const detail = form.querySelector('[data-feedback-detail]');
+    const soundToggle = form.querySelector('[data-answer-sound]');
+    const AudioEngine = window.AudioContext || window.webkitAudioContext;
+    const soundKey = 'tigrinyalingo.answerSound';
+    let soundEnabled = true;
+    let soundContext;
+    let streak = 0;
+    try { soundEnabled = localStorage.getItem(soundKey) !== 'off'; } catch { /* Privat läge. */ }
+
+    function updateSoundToggle() {
+        soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+        soundToggle.querySelector('[data-sound-state]').textContent = soundEnabled ? 'på' : 'av';
+    }
+
+    // Lås upp ljudet i klicket. Spela först när servern har rättat svaret.
+    function prepareSound() {
+        if (!AudioEngine || !soundEnabled) return;
+        try {
+            soundContext ??= new AudioEngine();
+            if (soundContext.state !== 'running') soundContext.resume().catch(() => {});
+        } catch { /* Quizet fungerar även när webbläsaren blockerar ljud. */ }
+    }
+
+    function playSuccess() {
+        if (!soundEnabled || soundContext?.state !== 'running') return;
+        try {
+            const start = soundContext.currentTime;
+            for (const [offset, hz] of [[0, 660], [.105, 880]]) {
+                const tone = soundContext.createOscillator();
+                const volume = soundContext.createGain();
+                const at = start + offset;
+                tone.frequency.value = hz;
+                volume.gain.setValueAtTime(0.0001, at);
+                volume.gain.exponentialRampToValueAtTime(.075, at + .015);
+                volume.gain.exponentialRampToValueAtTime(.0001, at + .23);
+                tone.connect(volume).connect(soundContext.destination);
+                tone.onended = () => { tone.disconnect(); volume.disconnect(); };
+                tone.start(at);
+                tone.stop(at + .24);
+            }
+        } catch { /* Ljud är frivillig återkoppling. */ }
+    }
+
+    if (AudioEngine) {
+        updateSoundToggle();
+        soundToggle.hidden = false;
+        soundToggle.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            updateSoundToggle();
+            try { localStorage.setItem(soundKey, soundEnabled ? 'on' : 'off'); } catch { /* Lokal inställning för omgången. */ }
+            if (soundEnabled) prepareSound();
+        });
+    }
     let current = 0, checked = false, busy = false, correctCount = 0, readyToSubmit = false, learning = false, finishing = false;
     form.noValidate = true;
     form.classList.add('quiz-enhanced');
@@ -86,6 +138,9 @@
             return;
         }
         busy = true;
+        prepareSound();
+        const options = stage.querySelectorAll('input[type="radio"]');
+        options.forEach(radio => { radio.disabled = true; });
         button.disabled = true;
         button.textContent = 'Kontrollerar…';
         try {
@@ -109,21 +164,27 @@
             saved.name = selected.name;
             saved.value = selected.value;
             stage.append(saved);
-            for (const radio of stage.querySelectorAll('input[type="radio"]')) {
-                radio.disabled = true;
+            for (const radio of options) {
                 if (Number(radio.value) === result.correctChoiceId) radio.closest('.quiz-option').classList.add('answer-correct');
             }
-            if (!result.isCorrect) selected.closest('.quiz-option').classList.add('answer-wrong');
-            else correctCount++;
+            if (result.isCorrect) {
+                correctCount++;
+                streak++;
+                playSuccess();
+            } else {
+                streak = 0;
+                selected.closest('.quiz-option').classList.add('answer-wrong');
+            }
             feedback.classList.add(result.isCorrect ? 'feedback-correct' : 'feedback-wrong');
-            title.textContent = result.isCorrect ? 'Snyggt! Rätt svar.' : 'Nästan! Vi tar det igen i repetitionen.';
-            detail.textContent = result.isCorrect ? 'Du bygger ditt ordförråd, ett steg i taget.' : `Rätt svar: ${result.correctAnswer}`;
+            title.textContent = result.isCorrect ? (streak >= 2 ? `${streak} rätt i rad!` : 'Rätt svar!') : 'Inte riktigt';
+            detail.textContent = result.isCorrect ? result.correctAnswer : `Rätt svar: ${result.correctAnswer}`;
             if (result.explanation) detail.textContent += ' ' + result.explanation;
             progress.value = current + 1;
             form.querySelector('[data-correct-label]').textContent = `${correctCount} rätt`;
             checked = true;
             button.textContent = current === stages.length - 1 ? (finish ? 'Öva högt' : 'Visa resultat') : 'Fortsätt';
         } catch {
+            options.forEach(radio => { radio.disabled = false; });
             title.textContent = 'Svaret kunde inte kontrolleras';
             detail.textContent = 'Försök igen. Om sessionen har gått ut behöver du ladda om sidan och logga in.';
             button.textContent = 'Försök igen';

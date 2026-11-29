@@ -2,36 +2,44 @@
     ViewData["Title"] = "Lär dig tigrinja";
     var signedIn = User.Identity?.IsAuthenticated == true;
 }
-<section class="learning-hero culture-hero discovery-hero">
-    <div class="hero-copy">
-        <h1>Lär dig tala tigrinja</h1>
-        <p class="hero-description">Från ett första <span lang="ti-Latn">selam</span> till ett vardagssamtal. Lär dig uttrycken, skriv egna svar och öva i din takt.</p>
-        <div class="d-flex flex-wrap gap-2">
+<section class="home-intro" aria-labelledby="home-heading">
+    <div class="home-intro-copy">
+        <h1 id="home-heading">Lär dig tala <em>tigrinja.</em></h1>
+        <p>Från ett första <span lang="ti-Latn">selam</span> till ett vardagssamtal. Lär dig uttrycken, skriv egna svar och öva i din takt.</p>
+        <div class="home-actions">
             @if (signedIn)
             {
-                <a class="btn btn-primary" asp-controller="Learn" asp-action="Index">Fortsätt lära</a>
-                <a class="btn btn-outline-primary" asp-controller="Courses" asp-action="Index">Utforska kurser</a>
+                <a class="home-start" asp-controller="Learn" asp-action="Index">Fortsätt lära <span aria-hidden="true">→</span></a>
+                <a class="home-secondary" asp-controller="Courses" asp-action="Index">Utforska kurser</a>
             }
             else
             {
-                <a class="btn btn-primary" asp-controller="Courses" asp-action="Index">Utforska kurser</a>
+                <a class="home-start" asp-controller="Courses" asp-action="Index">Utforska kurser <span aria-hidden="true">→</span></a>
             }
         </div>
     </div>
-    <a class="tense-spotlight" asp-controller="Tenses" asp-action="Index">
-        <span class="spotlight-category">Tidsformer</span>
-        <h2>Nutid, dåtid och framtid</h2>
-        <p>Jag äter. Jag åt. Jag ska äta.</p>
-        <span class="spotlight-action">Jämför formerna <span aria-hidden="true">→</span></span>
-        <img src="~/images/jebena.svg" asp-append-version="true" alt="" width="62" height="76" />
-    </a>
+    <img class="home-photo" src="~/images/jebena-still-life.webp" asp-append-version="true" fetchpriority="high"
+         width="1080" height="720" alt="En jebena och två kaffekoppar på en vävd duk." />
 </section>
-<section class="discovery-section" aria-labelledby="practice-heading">
+<section class="home-practice" aria-labelledby="practice-heading">
     <h2 id="practice-heading">Vad vill du öva på?</h2>
-    @if (!signedIn) { <p>Logga in för att använda de här övningarna.</p> }
-    <div class="practice-links">
-        <a asp-controller="FirstMeeting" asp-action="Index"><strong>Skriv en dialog</strong><span>Hälsa och presentera dig i ett första möte.</span></a>
-        <a asp-controller="DailyTraining" asp-action="Index"><strong>Dagens träning</strong><span>Plocka upp orden du behöver repetera.</span></a>
-        <a asp-controller="Games" asp-action="Index"><strong>Spel och övningar</strong><span>Para ihop uttryck och träna minnet.</span></a>
+    <div class="home-practice-grid">
+        <a asp-controller="Tenses" asp-action="Index">
+            <span class="practice-glyph tone-sage" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span>
+            <strong>Nutid, dåtid och framtid</strong><span>Jämför formerna och skriv en vardagsberättelse.</span>
+        </a>
+        <a asp-controller="FirstMeeting" asp-action="Index">
+            <span class="practice-glyph tone-clay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h13v10H9l-5 4V4Zm7 13h6l3 3V9"/></svg></span>
+            <strong>Skriv en dialog</strong><span>Hälsa och presentera dig i ett första möte.</span>
+        </a>
+        <a asp-controller="DailyTraining" asp-action="Index">
+            <span class="practice-glyph tone-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 5M4 5v6h6"/></svg></span>
+            <strong>Dagens träning</strong><span>Repetera uttrycken du behöver öva lite mer på.</span>
+        </a>
+        <a asp-controller="Games" asp-action="Index">
+            <span class="practice-glyph tone-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
+            <strong>Spel och övningar</strong><span>Para ihop uttryck och träna minnet.</span>
+        </a>
     </div>
+    @if (!signedIn) { <p class="home-access">Tidsformerna är öppna för alla. Logga in för dialoger, spel och personlig träning.</p> }
 </section>

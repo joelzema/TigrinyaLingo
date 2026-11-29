@@ -104,7 +104,7 @@ public class PlacementStore(ApplicationDbContext context)
         var audience=areas.Single(a=>a.Name=="Tilltal").Correct;
         var experience=basics<3 ? LearningExperience.Beginner : audience<2 ? LearningExperience.SomeUnderstanding : LearningExperience.Familiar;
         var order=LearningPreferenceService.StartingOrder(experience);
-        var lessons=await context.Lessons.AsNoTracking().Include(l=>l.Questions).ThenInclude(q=>q.Choices)
+        var lessons=await context.Lessons.AsNoTracking().AsSplitQuery().Include(l=>l.Questions).ThenInclude(q=>q.Choices)
             .Where(l=>l.CourseId==1).OrderBy(l=>l.Order).ThenBy(l=>l.Id).ToListAsync();
         var ready=lessons.Where(LearningPathService.IsReady).ToList();
         var lesson=ready.FirstOrDefault(l=>l.Order>=order) ?? ready.FirstOrDefault();

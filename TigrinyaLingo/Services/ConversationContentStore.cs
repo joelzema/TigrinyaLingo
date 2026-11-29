@@ -34,9 +34,10 @@ public class ConversationContentStore(ApplicationDbContext context)
                 foreach (var turn in scene.Turns)
                 {
                     var matches = lesson.Questions.Where(question => string.Equals(Canonical(question.Choices.Single(choice => choice.IsCorrect).Text),
-                        Canonical(turn.Meaning), StringComparison.OrdinalIgnoreCase)).ToList();
-                    if (matches.Count == 1 && (turn.Audience == Domain.Entities.PhraseAudience.Automatic
-                        || PhraseUsageGuide.For(matches[0].LatinText, matches[0].Audience)?.Label == PhraseUsageGuide.Label(turn.Audience)))
+                        Canonical(turn.Meaning), StringComparison.OrdinalIgnoreCase)
+                        && (turn.Audience == PhraseAudience.Automatic
+                            || PhraseUsageGuide.For(question.LatinText, question.Audience)?.Label == PhraseUsageGuide.Label(turn.Audience))).ToList();
+                    if (matches.Count == 1)
                         selected.Add(matches[0]);
                 }
             var valid = selected.Count == scene.Turns.Count && selected.Select(question => question.Id).Distinct().Count() == selected.Count

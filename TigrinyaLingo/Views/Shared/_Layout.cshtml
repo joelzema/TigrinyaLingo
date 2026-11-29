@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="~/css/ui-theme.css" asp-append-version="true" />
 </head>
 <body>
+    <a class="app-skip" href="#main-content">Till huvudinnehållet</a>
     <div class="culture-backdrop" aria-hidden="true"></div>
     <header class="culture-header">
         <nav class="navbar navbar-expand-xl navbar-toggleable-xl navbar-light bg-white border-bottom box-shadow mb-3">
@@ -27,11 +28,11 @@
                 </button>
                 <div id="navbarSupportedContent" class="navbar-collapse collapse d-xl-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Courses" asp-action="Index">Kurser</a></li>
+                        <li class="nav-item"><a class="nav-link" aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Courses" ? "page" : null)" asp-area="" asp-controller="Courses" asp-action="Index">Kurser</a></li>
                         @if (User.Identity?.IsAuthenticated == true)
                         {
-                            <li class="nav-item"><a class="nav-link learning-nav-primary" asp-area="" asp-controller="Learn" asp-action="Index">Fortsätt lära</a></li>
-                            <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Games" asp-action="Index">Träna</a></li>
+                            <li class="nav-item"><a class="nav-link learning-nav-primary" aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Learn" ? "page" : null)" asp-area="" asp-controller="Learn" asp-action="Index">Fortsätt lära</a></li>
+                            <li class="nav-item"><a class="nav-link" aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Games" ? "page" : null)" asp-area="" asp-controller="Games" asp-action="Index">Träna</a></li>
                         }
                     </ul>
                     <partial name="_LoginPartial" />
@@ -40,7 +41,7 @@
         </nav>
     </header>
     <div class="container">
-        <main role="main" class="pb-3">
+        <main id="main-content" tabindex="-1" role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>

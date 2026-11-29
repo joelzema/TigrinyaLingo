@@ -16,6 +16,20 @@
     }
     else
     {
+        var stories = TenseStory.All.Where(story => story.IsAvailable(Model.Groups)).ToList();
+        @if (stories.Count > 0)
+        {
+            <section class="learning-card mt-4">
+                <h2 class="h4">Skriv en vardagsberättelse</h2>
+                <p>Svara med en fras i taget. Tre olika handlingar bildar en berättelse i dåtid, nutid och framtid.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    @foreach (var story in stories)
+                    {
+                        <a class="btn btn-outline-primary" asp-action="Write" asp-route-story="@story.Slug">@story.Title</a>
+                    }
+                </div>
+            </section>
+        }
         <h2 class="h3 mt-4">Jämför verbformer</h2>
         <p class="tense-note">Börja med jag-formerna. Nutidsexemplen här beskriver något som pågår just nu. Formerna är kontrollerade mot språkunderlag; lärargranskning och egna ljudinspelningar återstår. Den latinska stavningen är ett lässtöd och kan variera.</p>
         <div class="tense-groups">@foreach (var group in Model.Groups) { <article class="learning-card"><p class="learning-eyebrow">Tre granskade former</p><h3>@group.Title</h3><p>Jämför uttrycken eller skriv tre egna svar med kursens fraser.</p><a class="btn btn-primary" asp-action="Details" asp-route-id="@group.Id">Jämför formerna<span class="visually-hidden">: @group.Title</span></a> <a class="btn btn-outline-primary" asp-action="Write" asp-route-id="@group.Id">Skriv i tre tidsformer<span class="visually-hidden">: @group.Title</span></a></article> }</div>

@@ -61,7 +61,7 @@
             @if (Model.IsDaily) { <input type="hidden" name="SessionToken" value="@Model.SessionToken" /> }
             <div asp-validation-summary="All" class="text-danger mb-3" role="alert"></div>
             <div class="quiz-hud" data-quiz-hud hidden>
-                <div class="quiz-hud-label"><span data-step-label>Fråga 1 av @Model.Questions.Count</span><span data-correct-label>0 rätt</span></div>
+                <div class="quiz-hud-label"><button class="quiz-sound-toggle" type="button" aria-label="Svarsljud" aria-pressed="true" data-answer-sound hidden>Svarsljud <b data-sound-state>på</b></button><span data-step-label>Fråga 1 av @Model.Questions.Count</span><span data-correct-label>0 rätt</span></div>
                 <progress class="quiz-track" data-quiz-progress value="0" max="@Model.Questions.Count" aria-label="Besvarade frågor"></progress>
             </div>
             @for (var index = 0; index < Model.Questions.Count; index++)
@@ -84,14 +84,14 @@
                         }
                         else
                         {
-                            <p class="small text-muted">Läs betydelsen och försök minnas uttrycket. Uttalsinspelning kommer senare.</p>
+                            <p class="small text-muted">Prova att säga uttrycket högt innan du går vidare.</p>
                         }
                     </section>
                 }
                 <fieldset class="quiz-stage" data-question data-question-id="@question.Id" data-kind="@question.Kind">
                     <legend class="visually-hidden">@instruction</legend>
-                    <h2 class="quiz-stage-title" data-stage-title>@instruction</h2>
                     <p class="quiz-stage-kind">@mode <span class="quiz-fallback-number">· Fråga @(index + 1) av @Model.Questions.Count</span></p>
+                    <h2 class="quiz-stage-title" data-stage-title>@instruction</h2>
                     <input type="hidden" name="Answers[@index].QuestionId" value="@question.Id" />
                     <input type="hidden" name="Answers[@index].Kind" value="@question.Kind" />
                     @if (question.Kind == ExerciseKind.Listen)

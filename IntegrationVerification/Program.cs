@@ -181,9 +181,9 @@ try
         }
 
         await context.Database.MigrateAsync();
-        Assert(await context.Courses.CountAsync() == 1 && await context.Lessons.CountAsync() == 19
-            && await context.Questions.CountAsync() == 77 && await context.Choices.CountAsync() == 308,
-            "Grundkursens nitton lektioner läggs in en gång och dubbleras inte vid ny migrationskörning");
+        Assert(await context.Courses.CountAsync() == 1 && await context.Lessons.CountAsync() == 33
+            && await context.Questions.CountAsync() == 123 && await context.Choices.CountAsync() == 492,
+            "Grundkursens 33 lektioner läggs in en gång och dubbleras inte vid ny migrationskörning");
         var questions = await context.Questions.Where(question => question.LessonId == 1).Include(question => question.Choices).OrderBy(question => question.Id).ToListAsync();
         Assert(questions.All(question => question.Choices.Count == 4 && question.Choices.Count(choice => choice.IsCorrect) == 1),
             "Varje ord har fyra alternativ och exakt en svensk betydelse");
@@ -517,7 +517,7 @@ try
     Assert(emptyDaily.Contains("Börja med en lektion") && !emptyDaily.Contains("data-question-id="),
         "Nytt konto får vägledning utan träningsfrågor från okända lektioner");
     var initialCourse = WebUtility.HtmlDecode(await client.GetStringAsync("/Courses/Details/1"));
-    Assert(initialCourse.Contains("0 av 19 lektioner klara") && initialCourse.Contains("Fortsätt med: Dina första hälsningar"),
+    Assert(initialCourse.Contains("0 av 33 lektioner klara") && initialCourse.Contains("Fortsätt med: Dina första hälsningar"),
         "Nytt konto börjar på lektion 1 med noll klara lektioner");
     Assert(!WebUtility.HtmlDecode(await client.GetStringAsync("/Courses/Details/" + emptyCourseId)).Contains("id=\"course-progress\""),
         "Tomma lektioner får ingen missvisande framstegsmätare");
@@ -769,7 +769,7 @@ try
         "Framsteg och kurslista visar den klara lektionen");
 
     var halfwayCourse = WebUtility.HtmlDecode(await client.GetStringAsync("/Courses/Details/1"));
-    Assert(halfwayCourse.Contains("1 av 19 lektioner klara") && halfwayCourse.Contains("Fortsätt med: Presentera dig")
+    Assert(halfwayCourse.Contains("1 av 33 lektioner klara") && halfwayCourse.Contains("Fortsätt med: Presentera dig")
         && refreshedResult.Contains("Fortsätt med: Presentera dig") && refreshedResult.Contains("/Lessons/Details/2"),
         "Avklarad första lektion flyttar kursens och resultatsidans rekommendation till lektion 2");
     var secondEmail = "second-verification@example.invalid";
@@ -827,7 +827,7 @@ try
     Assert(!WebUtility.HtmlDecode(await secondClient.GetStringAsync("/Courses/Details/1")).Contains("Klar ·"),
         "Kursens klar-status visas bara för det egna kontot");
     var secondCourse = WebUtility.HtmlDecode(await secondClient.GetStringAsync("/Courses/Details/1"));
-    Assert(secondCourse.Contains("0 av 19 lektioner klara") && secondCourse.Contains("Fortsätt med: Dina första hälsningar"),
+    Assert(secondCourse.Contains("0 av 33 lektioner klara") && secondCourse.Contains("Fortsätt med: Dina första hälsningar"),
         "Nästa steg beräknas enbart från det egna kontots framsteg");
     var separatePath = WebUtility.HtmlDecode(await secondClient.GetStringAsync("/Learn"));
     Assert(separatePath.Contains("data-lesson-id=\"1\" data-lesson-state=\"available\"")
@@ -888,7 +888,7 @@ try
             "Lektion 2 sparas separat utan att ändra lektion 1 eller andra användares framsteg");
     var almostCompletedCourse = WebUtility.HtmlDecode(await client.GetStringAsync("/Courses/Details/1"));
     var introductionNext = WebUtility.HtmlDecode(await client.GetStringAsync("/Quiz/Result/2"));
-    Assert(almostCompletedCourse.Contains("2 av 19 lektioner klara")
+    Assert(almostCompletedCourse.Contains("2 av 33 lektioner klara")
         && almostCompletedCourse.Contains("Fortsätt med: Enkla vardagsfraser")
         && introductionNext.Contains("Fortsätt med: Enkla vardagsfraser") && introductionNext.Contains("/Lessons/Details/3"),
         "Lektionsvägen och resultatet leder vidare från presentationer till vardagsfraser");
@@ -959,7 +959,7 @@ try
         "Resultatsidan erbjuder en gemensam lektionsstart i stället för separata lär- och quizval");
     var completedCourse = WebUtility.HtmlDecode(await client.GetStringAsync("/Courses/Details/1"));
     var completedResult = WebUtility.HtmlDecode(await client.GetStringAsync("/Quiz/Result/3"));
-    Assert(completedCourse.Contains("3 av 19 lektioner klara")
+    Assert(completedCourse.Contains("3 av 33 lektioner klara")
         && completedCourse.Contains("Fortsätt med: Småprata och lära känna")
         && completedResult.Contains("Fortsätt med: Småprata och lära känna")
         && !completedResult.Contains("Alla tillgängliga lektioner i kursen är klara"),
@@ -995,8 +995,8 @@ try
     using (var context = new ApplicationDbContext(options))
         expandedLessons = await context.Lessons.Include(lesson => lesson.Questions).ThenInclude(question => question.Choices)
             .Where(lesson => lesson.CourseId == 1 && lesson.Id >= 4).OrderBy(lesson => lesson.Order).ToListAsync();
-    Assert(expandedLessons.Count == 16 && expandedLessons.Sum(lesson => lesson.Questions.Count) == 65,
-        "Sexton utökade lektioner innehåller 65 ord och fraser");
+    Assert(expandedLessons.Count == 30 && expandedLessons.Sum(lesson => lesson.Questions.Count) == 111,
+        "30 utökade lektioner innehåller 111 ord och fraser");
     Assert(expandedLessons.SelectMany(lesson => lesson.Questions).All(question => question.Choices.Count == 4
         && question.Choices.Select(choice => choice.Text).Distinct().Count() == 4
         && question.Choices.Count(choice => choice.IsCorrect) == 1),
@@ -1066,7 +1066,7 @@ try
     }
     var expandedCourse = WebUtility.HtmlDecode(await client.GetStringAsync("/Courses/Details/1"));
     var finishedPath = WebUtility.HtmlDecode(await client.GetStringAsync("/Learn"));
-    Assert(finishedPath.Contains("Repetera mina uttryck") && finishedPath.Contains("19 av 19 klara")
+    Assert(finishedPath.Contains("Repetera mina uttryck") && finishedPath.Contains("33 av 33 klara")
         && !finishedPath.Contains("data-lesson-state=\"locked\""), "En klar kurs behåller repetition som rekommendation när svåra ord finns kvar");
     using (var db = new ApplicationDbContext(options))
     {
@@ -1080,14 +1080,14 @@ try
         await db.SaveChangesAsync();
     }
     var expandedResult = WebUtility.HtmlDecode(await client.GetStringAsync("/Quiz/Result/13"));
-    Assert(expandedCourse.Contains("19 av 19 lektioner klara") && expandedCourse.Contains("Alla tillgängliga lektioner är klara")
-        && expandedResult.Contains("data-total-xp=\"1150\"") && expandedResult.Contains("Nivå 12"),
-        "Hela utökade kursen ger 1150 XP, nivå 12 och korrekt kursavslutning");
+    Assert(expandedCourse.Contains("33 av 33 lektioner klara") && expandedCourse.Contains("Alla tillgängliga lektioner är klara")
+        && expandedResult.Contains("data-total-xp=\"1890\"") && expandedResult.Contains("Nivå 19"),
+        "Hela utökade kursen ger 1890 XP, nivå 19 och korrekt kursavslutning");
     Assert((await SubmitExpanded(numberLesson)).StatusCode == HttpStatusCode.Redirect
         && WebUtility.HtmlDecode(await client.GetStringAsync("/Quiz/Result/9")).Contains("data-earned-xp=\"0\""),
         "Omtagning av femfrågorsquiz ger inga dubbla XP");
     using (var context = new ApplicationDbContext(options))
-        Assert(await context.UserProgresses.CountAsync(progress => progress.UserId == firstUserId) == 19
+        Assert(await context.UserProgresses.CountAsync(progress => progress.UserId == firstUserId) == 33
             && !await context.UserProgresses.AnyAsync(progress => progress.UserId == secondUserId && progress.LessonId >= 4),
             "Alla nya framsteg tillhör rätt konto och andra konton påverkas inte");
     // Blandad repetition använder skyddad frågelista och bevarar bästa lektionsresultat.
@@ -1287,7 +1287,7 @@ try
     var export = await client.GetAsync("/ContentEditor/Export");
     using (var exportedContent = System.Text.Json.JsonDocument.Parse(await export.Content.ReadAsStringAsync()))
         Assert(export.IsSuccessStatusCode && export.Content.Headers.ContentDisposition?.DispositionType == "attachment"
-            && exportedContent.RootElement.GetProperty("Phrases").GetArrayLength() == 77
+            && exportedContent.RootElement.GetProperty("Phrases").GetArrayLength() == 123
             && exportedContent.RootElement.GetProperty("Phrases").EnumerateArray().Single(item => item.GetProperty("Id").GetInt32() == 5)
                 .GetProperty("LatinText").GetString() == "ane shimey … behal"
             && !(await export.Content.ReadAsStringAsync()).Contains("UserId"),
@@ -1394,7 +1394,7 @@ try
             && firstCreatedQuestion.Choices.Single(choice => choice.IsCorrect).Text == "Hej"
             && firstCreatedQuestion.Choices.All(choice => choice.Id > 8036)
             && firstCreatedQuestion.Lesson!.Title == "Mina egna fraser" && firstCreatedQuestion.Lesson.CourseId == 1
-            && firstCreatedQuestion.Lesson.Order == 20,
+            && firstCreatedQuestion.Lesson.Order == 34,
             "Appen skapar unika ID:n och rätt lektionskoppling, alternativ och ordning");
     }
     Assert((await CreatePhrase(createForm)).Headers.Location?.ToString() == createdPhraseLocation,
@@ -1588,7 +1588,7 @@ try
     // Vardagssamtal: kända uttryck i sammanhang, med separat serverrättning.
     var dialogueHub = WebUtility.HtmlDecode(await client.GetStringAsync("/Conversations"));
     Assert(dialogueHub.Contains("Ett första möte") && dialogueHub.Contains("När du behöver hjälp") && dialogueHub.Contains("Hälsningar under dagen")
-        && Regex.Matches(dialogueHub, "Starta samtalet").Count == 3, "Tre vardagssamtal öppnas efter sina klara lektioner");
+        && Regex.Matches(dialogueHub, "Starta samtalet").Count == 8, "Åtta vardagssamtal öppnas efter sina klara lektioner");
     Assert((await secondClient.GetAsync("/Conversations/Play/first-meeting")).StatusCode == HttpStatusCode.Forbidden
         && (await client.GetAsync("/Conversations/Play/does-not-exist")).StatusCode == HttpStatusCode.NotFound,
         "Ett delvis klart quiz öppnar inte samtalet och okända samtal ger 404");
@@ -1600,6 +1600,8 @@ try
         var json = Regex.Match(html, "<script type=\"application/json\" id=\"conversation-board\">(.*?)</script>", RegexOptions.Singleline).Groups[1].Value;
         return (token, csrf, System.Text.Json.JsonSerializer.Deserialize<TigrinyaLingo.Models.ConversationBoardViewModel>(json)!, html);
     }
+    foreach (var scene in new[] { "at-the-table", "market-visit" })
+        Assert((await OpenConversation(scene)).Token.Length > 0, $"Samtalet {scene} kan startas efter lektionen");
     async Task<HttpResponseMessage> AnswerConversation(string token, string csrf, Guid turn, Guid choice, Guid? request = null, HttpClient? target = null) =>
         await (target ?? client).PostAsync("/Conversations/CheckAnswer", new FormUrlEncodedContent(new Dictionary<string, string> {
             ["SessionToken"] = token, ["__RequestVerificationToken"] = csrf, ["TurnKey"] = turn.ToString(), ["ChoiceKey"] = choice.ToString(),
@@ -1708,11 +1710,11 @@ try
             "Ändrad svensk betydelse stoppar ett samtal som inte längre passar innehållet");
         meaning.Text = originalMeaning; await db.SaveChangesAsync();
     }
-    foreach (var slug in new[] { "ask-for-help", "through-the-day" })
+    foreach (var slug in new[] { "ask-for-help", "through-the-day", "directions", "plan-a-visit", "language-exchange" })
     {
         var availableConversation = await OpenConversation(slug);
         Assert(availableConversation.Board.Turns.Count == 4 && availableConversation.Board.Turns.All(turn => turn.Choices.Count == 4),
-            "Hjälpfraser och dagshälsningar har kompletta samtal efter rätt lektion");
+            $"Samtalet {slug} har fyra repliker med fyra alternativ efter rätt lektion");
     }
 
     // Tilltal måste finnas även utanför lärkorten, utan att originalbetydelser ändras.
